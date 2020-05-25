@@ -39,7 +39,7 @@ Support for TR-069 is implemented, but disabled by default. EE themselves aren�
 
 ### `activePicopoint`
 
-I’m not really too sure what this is, the settings page presents a file upload with a button stating “Activate Picopoint” which seems to expect a JSON file. I haven’t tried it. Best guess it’s https://www.picopoint.com/, EE is listed as being one of their customers.
+I’m not really too sure what this is, the settings page presents a file upload with a button stating “Activate Picopoint” which seems to expect a configuration file of some form. I haven’t tried it. Best guess it’s https://www.picopoint.com/, EE is listed as being one of their customers.
 
 ### `incomingCall`, `outgoingCall`, `missedCall` and `voiceMail`
 
