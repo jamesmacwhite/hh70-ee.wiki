@@ -14,7 +14,7 @@ In addition, `109.249.185.230` and `109.249.185.231` also appear to be working D
 
 Through IPv6 autoconfiguration, the followed IPv6 DNS servers are provided to clients.
 
-Note: These are DNS64 resolvers and will return a NAT64 address for IPv4 only websites.
+**Note:** These are DNS64 resolvers and will return a NAT64 address for IPv4 only websites.
 
 ```
 2a01:4c8:f000:1::1
