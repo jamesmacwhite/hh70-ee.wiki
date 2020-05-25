@@ -50,3 +50,5 @@ Connection: close
 2020/05/24 15:45:27 [INFO]    O.T.U. Library: Great! No timer exists in scheduler after shut down all threads.
 2020/05/24 15:45:28 [INFO]    O.T.U. Library has been shutdown!
 ```
+
+It is known that EE have the ability to push firmware to the 4GEE Home Router directly, they appear to use the IMEI as a way to pinpoint devices for pushing builds. This has been done in the past with security researchers who have reported vulnerabilities and EE have pushed test/beta builds to indiviuals.
