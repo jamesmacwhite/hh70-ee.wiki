@@ -54,3 +54,30 @@ curl --location --request POST 'http://192.168.1.1/jrd/webapi' \
   }
 }'
 ```
+
+### jrd config
+
+```
+<?xml version='1.0' encoding='UTF-8'?>
+<CONTENT date="2014-09-27" version="5.0">
+	  <Generate_Type>0</Generate_Type>
+	  <Base_Info>
+	  	<Project_Code>HH70</Project_Code>
+	  	<Project_Name>HH70</Project_Name>
+	  	<Customer_Code>E1</Customer_Code>
+	  	<Customer_Name>EE</Customer_Name>
+	  	<Major_Version>02</Major_Version>
+	  	<Minor_Version>00</Minor_Version>
+	  	<Release_Index>24</Release_Index>
+	  </Base_Info>
+    <Variant_Code>VB</Variant_Code>
+    <CURef>HH70VB-2XE8GBX</CURef>
+    <Software>
+    	  <External_Ver>HH70_E1_02.00_24</External_Ver>
+        <Inner_Ver>HH70_E1_02.00_24</Inner_Ver>
+        <Baseline_Dependency>
+          <FIRMWARE>HH70_E1_02.00_459</FIRMWARE>
+        </Baseline_Dependency>
+    </Software>
+</CONTENT>
+```
