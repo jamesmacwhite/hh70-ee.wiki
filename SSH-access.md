@@ -16,4 +16,4 @@ if [ "$BUTTON" = "wps" -a "$ACTION" = "released" -a "$SEEN" -ge 15 ];then
   /etc/init.d/dropbear start
 fi
 ```
-The timing is key as the duration must be 15 seconds. Using a timer app or digital close with seconds will help you hold the WPS button for the right time.
+The timing is key as the duration must be 15 seconds. Using a timer app or digital clock that counts live seconds will help you hold the WPS button for the right length of time.
