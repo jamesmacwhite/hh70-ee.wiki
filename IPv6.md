@@ -1,4 +1,4 @@
-EE first starting deploying IPv6 since around 2016. Today the 4G pay monthly contracts support IPv6 on eligible devices. The 4GEE Home Router supports IPv6, however in the default in IPv4v6 mode, it doesn't appear to allocate an IPv6 address without forcing it. 
+EE first starting deploying IPv6 since around 2016. Today the 4G pay monthly contracts support IPv6 on eligible devices. The 4GEE Home Router supports IPv6 also, however in the default in IPv4v6 mode, it doesn't appear to allocate an IPv6 address without forcing it. 
 
 To have both IPv4 and IPv6 as dual stack you need to follow this sequence:
 
