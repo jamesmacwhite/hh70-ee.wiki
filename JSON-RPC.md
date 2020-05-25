@@ -81,3 +81,14 @@ curl --location --request POST 'http://192.168.1.1/jrd/webapi' \
     </Software>
 </CONTENT>
 ```
+
+### Web interface versionInfo.txt
+
+A file called `versionInfo.txt` is present within the folder path that serves the Vue.JS web interface. It is also accessible through a web browser http://192.168.1.1/versionInfo.txt.
+
+```
+p,HH70,E1_EE 
+Last Changed Author: jacky.cheng
+Last Changed Rev: 10754
+Binary file (standard input) matches
+```
