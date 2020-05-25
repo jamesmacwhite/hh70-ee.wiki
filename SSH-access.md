@@ -17,3 +17,5 @@ if [ "$BUTTON" = "wps" -a "$ACTION" = "released" -a "$SEEN" -ge 15 ];then
 fi
 ```
 The timing is key as the duration must be 15 seconds. Using a timer app or digital clock that counts live seconds will help you hold the WPS button for the right length of time.
+
+Because the default credentials are well known it would be recommended to not have SSH permanently enabled, or alternatively use public key authentication and disable password authentication entirely.
