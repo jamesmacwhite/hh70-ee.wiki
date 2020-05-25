@@ -1,5 +1,13 @@
 The opkg.conf is broken as the original src path no longer works (HTTP 404).
 
+```
+src/gz barrier_breaker http://downloads.openwrt.org/snapshots/trunk/ipq806x/packages
+dest root /
+dest ram /tmp
+lists_dir ext /var/opkg-lists
+option overlay_root /overlay
+```
+
 The updated path would be: https://archive.openwrt.org/snapshots/trunk/ipq806x/generic/packages.
 
 However trying to use opkg to install additional packages doesn't work very well, as `/lib/functions.sh` is missing various function calls needed for opkg and the flash space is very limited. 
