@@ -19,7 +19,7 @@ udp        0      0 :::53                   :::*                                
 
 ### Firewall
 
-Interestingly, the firewall rules present blocks direct access to services like ssh or telnet when the modem IP (192.168.225.1) is the destination. Although, this is some what pointless, as the modem can also be accessed from the IPv4 address displayed in the web interface e.g. 19.64.60.239. The 4GEE Home Router always assigns an IP to the modem side in the 19.0.0.0 range, which some what confused me at first because that IP space is publicly routable.
+The router implements several default firewall rules from OpenWrt and some custom ones that mainly prevent direct access to various services through the modem IP `192.168.225.1`.
 
 ```
 config defaults
