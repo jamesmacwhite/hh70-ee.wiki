@@ -1,0 +1,18 @@
+SSH access was disabled for customers since firmware _HH70_E1_02.00_21_. However leveraging short comings in the backup and restore feature you can overwrite config files within the `/etc/config` path on the router filesystem by crafting your own backup.tar.gz payload and hex editing it into the original configure.bin file from a backup. 
+
+To regain SSH access you can use this to overwrite the existing dropbear config with the enable config value set to `1`, to enable the dropbear daemon again.
+
+### `/etc/hotplug.d/button/buttons`
+
+I also discovered a easier way to achieve this after having root access, Alcatel have wrote a button event trigger to enable dropbear. This is achieved by holding the WPS button for 15 seconds and then releasing. The script checks for the button pressed and the duration it has been held for.
+
+```
+#!/bin/sh
+logger the button was $BUTTON and the action was $ACTION the time is $SEEN
+
+if [ "$BUTTON" = "wps" -a "$ACTION" = "released" -a "$SEEN" -ge 15 ];then
+  logger enable dropbear the time is $SEEN
+  uci set dropbear.@dropbear[0].enable='1'
+  /etc/init.d/dropbear start
+fi
+```
