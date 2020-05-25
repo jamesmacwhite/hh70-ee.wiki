@@ -1336,3 +1336,22 @@ debugfs /sys/kernel/debug debugfs rw,noatime 0 0
 //192.168.225.1/shared_rom /cache cifs rw,relatime,vers=1.0,cache=strict,domain=WORKGROUP,uid=0,noforceuid,gid=0,noforcegid,addr=192.168.225.1,unix,posixpaths,serverino,acl,rsize=1048576,wsize=65536,actimeo=1 0 0
 //192.168.225.1/ipq_res /ipq-resource cifs rw,relatime,vers=1.0,cache=strict,domain=WORKGROUP,uid=0,noforceuid,gid=0,noforcegid,addr=192.168.225.1,unix,posixpaths,serverino,acl,rsize=1048576,wsize=65536,actimeo=1 0 0
 ```
+
+### `/proc/mtd`
+
+```
+dev:    size   erasesize  name
+mtd0: 00040000 00010000 "0:SBL1"
+mtd1: 00020000 00010000 "0:MIBIB"
+mtd2: 00060000 00010000 "0:QSEE"
+mtd3: 00010000 00010000 "0:CDT"
+mtd4: 00010000 00010000 "0:DDRPARAMS"
+mtd5: 00010000 00010000 "0:APPSBLENV"
+mtd6: 00080000 00010000 "0:APPSBL"
+mtd7: 00010000 00010000 "0:ART"
+mtd8: 003e0000 00010000 "0:HLOS"
+mtd9: 00980000 00010000 "rootfs"
+mtd10: 00080000 00010000 "rootfs_data"
+mtd11: 00020000 00010000 "0:OEM"
+mtd12: 00100000 00010000 "0:JRDRESOUCE"
+```
