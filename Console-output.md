@@ -1488,3 +1488,14 @@ Block devices:
   8081c000-8091000f : Kernel data
 88000000-8fffffff : System RAM
 ```
+
+### `/etc/config/ubootenv`
+
+```
+config ubootenv
+	option dev '/dev/mtd5'
+	option offset '0x0'
+	option envsize '0x00010000'
+	option secsize '0x00010000'
+	option numsec '1'
+```
