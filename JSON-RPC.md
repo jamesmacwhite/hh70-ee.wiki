@@ -55,7 +55,7 @@ curl --location --request POST 'http://192.168.1.1/jrd/webapi' \
 }'
 ```
 
-### jrd config
+### `/jrd-resource/resource/jrdcfg/config.xml`
 
 ```
 <?xml version='1.0' encoding='UTF-8'?>
@@ -82,7 +82,7 @@ curl --location --request POST 'http://192.168.1.1/jrd/webapi' \
 </CONTENT>
 ```
 
-### Web interface versionInfo.txt
+### `/ipq-resource/resource/webrc/www/versionInfo.txt`
 
 A file called `versionInfo.txt` is present within the folder path that serves the Vue.JS web interface. It is also accessible through a web browser http://192.168.1.1/versionInfo.txt.
 
