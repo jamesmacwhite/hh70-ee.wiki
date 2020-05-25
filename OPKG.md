@@ -1,4 +1,6 @@
-`/etc/opkg.conf`
+The opkg.conf is broken as the src path no longer works. The new path is: https://archive.openwrt.org/snapshots/trunk/ipq806x/generic/packages however trying to use opkg to install additional packages doesn't work, as `/lib/functions.sh` is missing various function calls needed for opkg and the flash space is very limited. The only way to run additional binaries on this router, would be to statically cross compile them and upload via SCP.
+
+### `/etc/opkg.conf`
 
 ```
 src/gz barrier_breaker http://downloads.openwrt.org/snapshots/trunk/ipq806x/packages
@@ -8,9 +10,7 @@ lists_dir ext /var/opkg-lists
 option overlay_root /overlay
 ```
 
-The opkg.conf is broken as the src path no longer works. The new path is: https://archive.openwrt.org/snapshots/trunk/ipq806x/generic/packages however trying to use opkg to install additional packages doesn't work, as `/lib/functions.sh` is missing various function calls needed for opkg and the flash space is very limited. The only way to run additional binaries on this router, would be to statically cross compile them and upload via SCP.
-
-`opkg list-installed`
+### `opkg list-installed`
 
 ```
 base-files - 151-unknown
