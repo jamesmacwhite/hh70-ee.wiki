@@ -1318,3 +1318,21 @@ nls_base 4922 8 vfat,fat,ntfs,cifs,nls_utf8,nls_iso8859_1,nls_cp437,usbcore, Liv
 usb_common 1488 2 dwc3,usbcore, Live 0xbf004000
 mii 3184 1 usbnet, Live 0xbf000000
 ```
+
+### `/proc/mounts`
+
+```
+rootfs / rootfs rw 0 0
+/dev/root /rom squashfs ro,relatime 0 0
+proc /proc proc rw,noatime 0 0
+sysfs /sys sysfs rw,noatime 0 0
+tmpfs /tmp tmpfs rw,nosuid,nodev,noatime 0 0
+/dev/mtdblock10 /overlay jffs2 rw,noatime 0 0
+overlayfs:/overlay / overlayfs rw,noatime,lowerdir=/,upperdir=/overlay 0 0
+tmpfs /dev tmpfs rw,relatime,size=512k,mode=755 0 0
+devpts /dev/pts devpts rw,relatime,mode=600 0 0
+debugfs /sys/kernel/debug debugfs rw,noatime 0 0
+/dev/mtdblock12 /jrd-resource jffs2 rw,relatime 0 0
+//192.168.225.1/shared_rom /cache cifs rw,relatime,vers=1.0,cache=strict,domain=WORKGROUP,uid=0,noforceuid,gid=0,noforcegid,addr=192.168.225.1,unix,posixpaths,serverino,acl,rsize=1048576,wsize=65536,actimeo=1 0 0
+//192.168.225.1/ipq_res /ipq-resource cifs rw,relatime,vers=1.0,cache=strict,domain=WORKGROUP,uid=0,noforceuid,gid=0,noforcegid,addr=192.168.225.1,unix,posixpaths,serverino,acl,rsize=1048576,wsize=65536,actimeo=1 0 0
+```
