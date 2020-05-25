@@ -1,4 +1,4 @@
-The EE variant of the HH70, includes features/setting pages originally part of the Alcatel firmware. EE have removed these from the web interface navigation, but they are still present in the firmware builds. Most features/settings pages are functional.
+The EE variant of the Alcatel HH70VB, includes features/setting pages originally part of the Alcatel firmware. EE have removed these from the web interface navigation, but they are still present in the firmware builds. Most features/settings pages are functional as well.
 
 To access these hidden setting pages, replace the "pageName" placeholder with any of the following values below and access through your web browser when authenticated:
 
@@ -11,7 +11,10 @@ Provides further information about the cellular connection includes RSSI, EC/IO,
 ### `monthlyPlan`
 
 Seems to be a way to monitor monthly usage and to automatically disconnect if a certain threshold is reached.
-routingRules — Allows adding static routes (yes it’s had this feature the whole time!) and also an option for dynamic routing with the ability to change the version of Routing Information Protocol (RIP). The options of v1, v2 or both are present.
+
+### `routingRules`
+
+Allows adding static routes (yes it’s had this feature the whole time!) and also an option for dynamic routing with the ability to change the version of Routing Information Protocol (RIP). The options of v1, v2 or both are present.
 
 ### `urlFilter`
 
