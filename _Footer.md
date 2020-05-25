@@ -1,0 +1,1 @@
+Unofficial documentation, not affiliated with Alcatel or EE.
