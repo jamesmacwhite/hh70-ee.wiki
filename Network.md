@@ -1,4 +1,6 @@
-### netstat (router)
+## Router
+
+### netstat
 
 ```
 Active Internet connections (only servers)
@@ -15,7 +17,9 @@ udp        0      0 :::547                  :::*                                
 udp        0      0 :::53                   :::*                                1624/dnsmasq
 ```
 
-### netstat (modem)
+## Modem
+
+### netstat
 
 ```
 root@mdm9640:~# netstat -tulpen
