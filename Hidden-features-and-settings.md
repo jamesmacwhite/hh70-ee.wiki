@@ -40,7 +40,7 @@ I’m not really too sure what this is, the settings page presents a file upload
 
 ### `incomingCall`, `outgoingCall`, `missedCall` and `voiceMail`
 
-Call related menus which don’t really have any functionality, given calls aren’t supported with the 4GEE Home Router, but the functionality exists on the Alcatel HH70.
+Call related menus which don’t really have any functionality, given calls aren’t supported with the 4GEE Home Router, but the functionality exists on the Alcatel HH70VH.
 
 ### `ussd`
 
