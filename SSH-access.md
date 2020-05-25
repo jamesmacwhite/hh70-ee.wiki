@@ -19,4 +19,6 @@ fi
 
 The timing is key as the duration must be a minimum of 15 seconds to trigger this event. Using a timer app or digital clock that counts live seconds will help you hold the WPS button for the right length of time. You can however hold it for longer than 15 seconds and this will also enable SSH as the condition is greater than or equal to 15.
 
+The uci set command doesn't actually change the config because the script is missing `uci commit dropbear` to apply the change to the dropbear config, however as the service itself is started this is less of a problem and you can the go ahead and enable it permanently once you've done the button press sequence.
+
 Because the default SSH login credentials are well known it would be recommended to not have SSH permanently enabled, or alternatively use public key authentication and disable password authentication entirely.
