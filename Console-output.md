@@ -1123,6 +1123,13 @@ VmallocChunk:     689636 kB
 
 ```
 
+### `/proc/consoles`
+
+```
+ttyMSM0              -W- (EC p  )  251:0
+
+```
+
 ### `/proc/version`
 
 ```
@@ -1354,4 +1361,131 @@ mtd9: 00980000 00010000 "rootfs"
 mtd10: 00080000 00010000 "rootfs_data"
 mtd11: 00020000 00010000 "0:OEM"
 mtd12: 00100000 00010000 "0:JRDRESOUCE"
+```
+
+### `/proc/partitions`
+
+```
+major minor  #blocks  name
+
+  31        0        256 mtdblock0
+  31        1        128 mtdblock1
+  31        2        384 mtdblock2
+  31        3         64 mtdblock3
+  31        4         64 mtdblock4
+  31        5         64 mtdblock5
+  31        6        512 mtdblock6
+  31        7         64 mtdblock7
+  31        8       3968 mtdblock8
+  31        9       9728 mtdblock9
+  31       10        512 mtdblock10
+  31       11        128 mtdblock11
+  31       12       1024 mtdblock12
+```
+
+### `/proc/devices`
+
+```
+Character devices:
+  1 mem
+  4 ttyS
+  5 /dev/tty
+  5 /dev/console
+  5 /dev/ptmx
+ 10 misc
+ 13 input
+ 29 fb
+ 89 i2c
+ 90 mtd
+108 ppp
+116 alsa
+128 ptm
+136 pts
+180 usb
+188 ttyUSB
+189 usb_device
+247 sfe_ipv6
+248 sfe_ipv4
+249 ttyQHS
+250 ttyHS
+251 ttyMSM
+252 watchdog
+253 rtc
+254 msm_sps
+
+Block devices:
+259 blkext
+  8 sd
+ 31 mtdblock
+ 65 sd
+ 66 sd
+ 67 sd
+ 68 sd
+ 69 sd
+ 70 sd
+ 71 sd
+128 sd
+129 sd
+130 sd
+131 sd
+132 sd
+133 sd
+134 sd
+135 sd
+179 mmc
+```
+
+### `/proc/diskstats`
+
+```
+  31       0 mtdblock0 0 0 0 0 0 0 0 0 0 0 0
+  31       1 mtdblock1 0 0 0 0 0 0 0 0 0 0 0
+  31       2 mtdblock2 0 0 0 0 0 0 0 0 0 0 0
+  31       3 mtdblock3 0 0 0 0 0 0 0 0 0 0 0
+  31       4 mtdblock4 0 0 0 0 0 0 0 0 0 0 0
+  31       5 mtdblock5 0 0 0 0 0 0 0 0 0 0 0
+  31       6 mtdblock6 0 0 0 0 0 0 0 0 0 0 0
+  31       7 mtdblock7 9 22 248 260 0 0 0 0 0 230 260
+  31       8 mtdblock8 0 0 0 0 0 0 0 0 0 0 0
+  31       9 mtdblock9 142 7134 14552 13760 0 0 0 0 0 11800 13760
+  31      10 mtdblock10 0 0 0 0 0 0 0 0 0 0 0
+  31      11 mtdblock11 0 0 0 0 0 0 0 0 0 0 0
+  31      12 mtdblock12 0 0 0 0 0 0 0 0 0 0 0
+   8       0 sda 0 0 0 0 0 0 0 0 0 0 0
+   8      16 sdb 0 0 0 0 0 0 0 0 0 0 0
+```
+
+### `/proc/iomem`
+
+```
+00022000-0002213f : /soc/rng@0x00022000
+00090000-00090063 : /soc/mdio@90000
+00098000-000987ff : psgmii_mem
+0009a000-0009a7ff : phy_base
+000a6000-000a603f : phy_base
+000a8000-000a803f : phy_base
+004ab000-004ab003 : /soc/restart@4ab000
+01000000-012fffff : /soc/pinctrl@0x01000000
+01800000-0185ffff : /soc/clock-controller@1800000
+01949000-019490ff : /soc/tcsr@1949000
+0194b000-0194b0ff : /soc/tcsr@194b000
+01953000-01953fff : /soc/ess_tcsr@1953000
+01957000-019570ff : /soc/tcsr@1957000
+06000000-06007fff : /soc/usb2@6000000/dwc3@6000000
+  06000000-06007fff : xhci-hcd
+0600c100-060f7fff : /soc/usb2@6000000/dwc3@6000000
+060f8800-060f88ff : qscratch_base
+078af000-078af1ff : msm_serial_hsl
+078b5000-078b55ff : spi_qsd
+08a00000-08a07fff : /soc/usb3@8a00000/dwc3@8a00000
+  08a00000-08a07fff : xhci-hcd
+08a0c100-08af7fff : /soc/usb3@8a00000/dwc3@8a00000
+08af8800-08af88ff : qscratch_base
+0b017000-0b01703f : /soc/watchdog@b017000
+0c000000-0c07ffff : switch_mem
+0c080000-0c087fff : /soc/edma@c080000
+80000000-86ffffff : System RAM
+  80208000-807eedb7 : Kernel code
+  8081c000-8091000f : Kernel data
+88000000-8fffffff : System RAM
 ```
