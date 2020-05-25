@@ -38,7 +38,7 @@ Support for TR-069 is implemented, but disabled by default. EE themselves aren�
 
 I’m not really too sure what this is, the settings page presents a file upload with a button stating “Activate Picopoint” which seems to expect a JSON file. I haven’t tried it. Best guess it’s https://www.picopoint.com/, EE is listed as being one of their customers.
 
-`incomingCall, outgoingCall, missedCall and voiceMail`
+`incomingCall`, `outgoingCall`, `missedCall` and `voiceMail`
 
 Call related menus which don’t really have any functionality, given calls aren’t supported with the 4GEE Home Router, but the functionality exists on the Alcatel HH70.
 
