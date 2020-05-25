@@ -2,7 +2,24 @@ The opkg.conf is broken as the original src path no longer works (HTTP 404).
 
 The updated path would be: https://archive.openwrt.org/snapshots/trunk/ipq806x/generic/packages.
 
-However trying to use opkg to install additional packages doesn't work very well, as `/lib/functions.sh` is missing various function calls needed for opkg and the flash space is very limited. The only way to run additional binaries on this router, would be to statically cross compile them and upload via SCP, however as there is very little space left (only around 100 KB available) you won't be able to fit much more into the flash space.
+However trying to use opkg to install additional packages doesn't work very well, as `/lib/functions.sh` is missing various function calls needed for opkg and the flash space is very limited. 
+
+```
+Filesystem                Size      Used Available Use% Mounted on
+rootfs                  512.0K    396.0K    116.0K  77% /
+/dev/root                 9.0M      9.0M         0 100% /rom
+tmpfs                   115.3M    576.0K    114.8M   0% /tmp
+/dev/mtdblock10         512.0K    396.0K    116.0K  77% /overlay
+overlayfs:/overlay      512.0K    396.0K    116.0K  77% /
+tmpfs                   512.0K         0    512.0K   0% /dev
+/dev/mtdblock12           1.0M    364.0K    660.0K  36% /jrd-resource
+//192.168.225.1/shared_rom
+                        137.8M     33.7M    104.0M  24% /cache
+//192.168.225.1/ipq_res
+                          7.3M      4.9M      2.4M  68% /ipq-resource
+```
+
+The only way to run additional binaries on this router, would be to statically cross compile them and upload via SCP, however as there is very little space left (only around 100 KB available) you won't be able to fit much more into the flash space.
 
 ### `/etc/opkg.conf`
 
