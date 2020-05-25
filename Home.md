@@ -1,3 +1,3 @@
-The EE HH70VB is a variant of the Alcatel HH70 router specifically designed for EE 4G mobile broadband. It's official desgination is HH70VB-2XE8GBX.
+The EE HH70VB is a variant of the Alcatel HH70 router specifically designed for EE 4G mobile broadband. It's official desgination is HH70VB-2XE8GBX. It is a router/modem combo unit.
 
 https://shop.ee.co.uk/dongles/pay-monthly-mobile-broadband/4gee-router/details
