@@ -5,9 +5,9 @@
 ```
 Active Internet connections (only servers)
 Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
-tcp        0      0 192.168.2.1:80          0.0.0.0:*               LISTEN      8343/webs
+tcp        0      0 192.168.1.1:80          0.0.0.0:*               LISTEN      8343/webs
 tcp        0      0 0.0.0.0:53              0.0.0.0:*               LISTEN      1624/dnsmasq
-tcp        0      0 192.168.2.1:22          0.0.0.0:*               LISTEN      9102/dropbear
+tcp        0      0 192.168.1.1:22          0.0.0.0:*               LISTEN      9102/dropbear
 tcp        0      0 :::53                   :::*                    LISTEN      1624/dnsmasq
 tcp        0      0 2a01:4c8:xxx:xxxx:xxxx:xxx:xxx:xxx:22 :::*                    LISTEN      9102/dropbear
 udp        0      0 0.0.0.0:53              0.0.0.0:*                           1624/dnsmasq
