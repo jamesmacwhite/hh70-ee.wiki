@@ -1,4 +1,4 @@
-The 4GEE Home Router supports IPv6, however in the default in IPv4v6 mode, it doesn't appear to allocate an IPv6 address without forcing it. 
+EE first starting deploying IPv6 since around 2016. Today the 4G pay monthly contracts support IPv6 on eligible devices. The 4GEE Home Router supports IPv6, however in the default in IPv4v6 mode, it doesn't appear to allocate an IPv6 address without forcing it. 
 
 To have both IPv4 and IPv6 as dual stack you need to follow this sequence:
 
@@ -12,4 +12,4 @@ This gives you dual stack connectivity. This however will need be done if you re
 
 ### IPv6 inbound firewall ###
 
-EE firewall unsolicited inbound traffic on the 4G network. The primary reason for this is to prevent unnecessary data usage as a lot of 4G customers will have limited data plans. This means you will not be able to host any services behind an EE 4G IPv6 address. The firewall block is being done in their core network. Even if you drop the firewall on the 4GEE Home Router itself, it doesn't matter, as the firewall rules are being applied higher up in the network than your CPE. Certain IPv6 traffic like ICMPv6, Router Advertisements and others are permitted between EE IPv6 prefixes but will not respond outside of the EE network.
+EE firewall unsolicited IPv6 inbound traffic on their 4G network. The primary reason for this is to prevent unnecessary data usage as a lot of 4G customers will have limited data plans. This means you will not be able to host any services behind an EE 4G IPv6 address. The firewall block is being done in their core network. Even if you drop the firewall on the 4GEE Home Router itself, it doesn't matter, as the firewall rules are being applied higher up in the network than your CPE. Certain IPv6 traffic like ICMPv6, Router Advertisements and others are permitted between EE IPv6 prefixes but will not respond outside of the EE network.
