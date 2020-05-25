@@ -1,23 +1,95 @@
-## Router
-
-### netstat
+### `/etc/config/network`
 
 ```
-Active Internet connections (only servers)
-Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
-tcp        0      0 192.168.1.1:80          0.0.0.0:*               LISTEN      8343/webs
-tcp        0      0 0.0.0.0:53              0.0.0.0:*               LISTEN      1624/dnsmasq
-tcp        0      0 192.168.1.1:22          0.0.0.0:*               LISTEN      9102/dropbear
-tcp        0      0 :::53                   :::*                    LISTEN      1624/dnsmasq
-tcp        0      0 2a01:4c8:xxx:xxxx:xxxx:xxx:xxx:xxx:22 :::*                    LISTEN      9102/dropbear
-udp        0      0 0.0.0.0:53              0.0.0.0:*                           1624/dnsmasq
-udp        0      0 0.0.0.0:67              0.0.0.0:*                           1624/dnsmasq
-udp        0      0 :::546                  :::*                                1019/odhcp6c
-udp        0      0 :::547                  :::*                                8144/odhcpd
-udp        0      0 :::53                   :::*                                1624/dnsmasq
+
+config interface 'loopback'
+	option ifname 'lo'
+	option proto 'static'
+	option ipaddr '127.0.0.1'
+	option netmask '255.0.0.0'
+
+config globals 'globals'
+	option ula_prefix 'auto'
+
+config interface 'lan'
+	option ifname 'eth1'
+	option type 'bridge'
+	option proto 'static'
+	option netmask '255.255.255.0'
+	option ip6assign '60'
+	option ipaddr '192.168.2.1'
+
+config interface 'wan'
+	option ifname 'usb0'
+	option proto 'static'
+	option ipaddr '192.168.225.111'
+	option netmask '255.255.255.0'
+	option gateway '192.168.225.1'
+	option dns '192.168.225.1'
+
+config interface 'wan6'
+	option ifname '@wan'
+	option proto 'dhcpv6'
+
+config interface 'wan2'
+	option ifname 'eth0'
+	option proto 'dhcp'
+	option auto_wanlan '1'
+	option auto_wl_time '15000'
+	option force_link '0'
+
+config switch
+	option name 'switch0'
+	option reset '1'
+	option enable_vlan '1'
+
+config switch_vlan
+	option device 'switch0'
+	option vlan '1'
+	option ports '0t 2 3 4 5'
+
+config switch_vlan
+	option device 'switch0'
+	option vlan '2'
+	option ports '0t 1'
+
+config switch_ext
+	option device 'switch0'
+	option name 'QosPtMode'
+	option port_id '1'
+	option mode 'dscp'
+	option status 'enable'
+
+config switch_ext
+	option device 'switch0'
+	option name 'QosPtMode'
+	option port_id '2'
+	option mode 'dscp'
+	option status 'enable'
+
+config switch_ext
+	option device 'switch0'
+	option name 'QosPtMode'
+	option port_id '3'
+	option mode 'dscp'
+	option status 'enable'
+
+config switch_ext
+	option device 'switch0'
+	option name 'QosPtMode'
+	option port_id '4'
+	option mode 'dscp'
+	option status 'enable'
+
+config switch_ext
+	option device 'switch0'
+	option name 'QosPtMode'
+	option port_id '5'
+	option mode 'dscp'
+	option status 'enable'
 ```
 
-### Firewall
+### `/etc/config/firewall`
 
 The router implements several default firewall rules from OpenWrt and some custom ones that mainly prevent direct access to various services through the modem IP `192.168.225.1`.
 
@@ -212,4 +284,77 @@ config include 'miniupnpd'
 	option path '/usr/share/miniupnpd/firewall.include'
 	option family 'ipv4'
 	option reload '1'
+```
+
+### `/etc/config/wireless`
+
+```
+
+config wifi-device 'wifi0'
+	option type 'qcawifi'
+	option channel 'auto'
+	option hwmode '11ng'
+	option enable_ol_stats '1'
+	option country 'GB'
+	option htmode 'HT40+'
+	option disabled '1'
+
+config wifi-iface
+	option device 'wifi0'
+	option network 'lan'
+	option mode 'ap'
+	option wps_pbc '1'
+	option ssid '4GEE_Router_****_2.4GHz'
+	option hidden '0'
+	option encryption 'psk2+tkip+ccmp'
+	option key '***REDACTED***'
+	option isolate '0'
+	option maxsta '32'
+	option disablecoext '0'
+	option ht40intol '1'
+	option instance '1'
+
+config wifi-device 'wifi1'
+	option type 'qcawifi'
+	option channel 'auto'
+	option hwmode '11ac'
+	option enable_ol_stats '1'
+	option country 'GB'
+	option htmode 'HT80'
+	option disabled '1'
+
+config wifi-iface
+	option device 'wifi1'
+	option network 'lan'
+	option mode 'ap'
+	option wps_pbc '1'
+	option blockdfschan '1'
+	option ieee80211w '1'
+	option add_sha256 '0'
+	option add_sha1 '0'
+	option hidden '0'
+	option encryption 'psk2+tkip+ccmp'
+	option key '***REDACTED***'
+	option isolate '0'
+	option maxsta '32'
+	option disablecoext '0'
+	option instance '2'
+	option ssid '4GEE_Router_****_5GHz'
+```
+
+### netstat
+
+```
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+tcp        0      0 192.168.1.1:80          0.0.0.0:*               LISTEN      8343/webs
+tcp        0      0 0.0.0.0:53              0.0.0.0:*               LISTEN      1624/dnsmasq
+tcp        0      0 192.168.1.1:22          0.0.0.0:*               LISTEN      9102/dropbear
+tcp        0      0 :::53                   :::*                    LISTEN      1624/dnsmasq
+tcp        0      0 2a01:4c8:xxx:xxxx:xxxx:xxx:xxx:xxx:22 :::*                    LISTEN      9102/dropbear
+udp        0      0 0.0.0.0:53              0.0.0.0:*                           1624/dnsmasq
+udp        0      0 0.0.0.0:67              0.0.0.0:*                           1624/dnsmasq
+udp        0      0 :::546                  :::*                                1019/odhcp6c
+udp        0      0 :::547                  :::*                                8144/odhcpd
+udp        0      0 :::53                   :::*                                1624/dnsmasq
 ```
