@@ -4,7 +4,7 @@ To regain SSH access you can use this to overwrite the existing dropbear config 
 
 ### `/etc/hotplug.d/button/buttons`
 
-I also discovered an easier way to achieve this after having root access, Alcatel or EE have wrote a button event trigger to enable dropbear. This is achieved by holding the WPS button for 15 seconds and then releasing. The script checks for the button pressed and the duration it has been held for.
+I also discovered an easier way to achieve this after having root access to the filesystem, Alcatel or EE have wrote a button event trigger to enable dropbear. This is achieved by holding the WPS button for 15 seconds or more and then releasing. The script below checks for the button pressed (WPS) and the duration it has been held for.
 
 ```
 #!/bin/sh
@@ -16,6 +16,6 @@ if [ "$BUTTON" = "wps" -a "$ACTION" = "released" -a "$SEEN" -ge 15 ];then
   /etc/init.d/dropbear start
 fi
 ```
-The timing is key as the duration must be 15 seconds. Using a timer app or digital clock that counts live seconds will help you hold the WPS button for the right length of time.
+The timing is key as the duration must be a minimum of 15 seconds. Using a timer app or digital clock that counts live seconds will help you hold the WPS button for the right length of time.
 
 Because the default credentials are well known it would be recommended to not have SSH permanently enabled, or alternatively use public key authentication and disable password authentication entirely.
