@@ -4,7 +4,7 @@ To regain SSH access you can abuse the restore functionality to overwrite the ex
 
 ### `/etc/hotplug.d/button/buttons`
 
-I also discovered an easier way to enable SSH after gaining root access through the above method. Alcatel or EE have wrote a button event trigger to enable dropbear! This is achieved by holding the WPS button for 15 or more seconds and then releasing it. The script below checks for the WPS button press event and the duration it has been held down for. If these conditions are met, the dropbear config is modified and the daemon started without rebooting.
+I also discovered an easier way to enable SSH after gaining root access through the above method. Alcatel or EE have wrote a hotplug button event trigger to enable dropbear! This is achieved by holding the WPS button for 15 or more seconds and then releasing it. The hotplug event below checks for the WPS button press event and the duration it has been held down for. If all the conditions are met, the dropbear config is modified and the daemon started without rebooting.
 
 ```
 #!/bin/sh
@@ -17,8 +17,8 @@ if [ "$BUTTON" = "wps" -a "$ACTION" = "released" -a "$SEEN" -ge 15 ];then
 fi
 ```
 
-The timing is key as the duration must be a minimum of 15 seconds to trigger this event. Using a timer app or any clock that counts seconds will help you hold the WPS button for the right length of time. You can however hold it for longer than 15 seconds and this will also enable SSH as the condition is greater than or equal to 15 seconds.
+The timing is key as the duration must be a minimum of 15 seconds to trigger this event. Using a timer app or any clock that counts seconds will help you hold the WPS button for the right length of time. You can however hold it for longer than 15 seconds and this will also enable SSH as the condition is greater than or equal to 15 seconds `-ge`.
 
-The uci set command doesn't actually change the config because the script is missing `uci commit dropbear` to apply the change to the dropbear config itself, however as the service itself is started this is less of a problem and you can the go ahead and enable it permanently once you've done the button press sequence.
+The uci set command doesn't actually change the config because the hotplug is missing `uci commit dropbear` to apply the change to the dropbear config itself, however as the service itself is started this is less of a problem and you can the go ahead and enable it permanently once you've done the button press sequence. As the router is using OpenWrt, the filesystem is writable in most areas so changes can be persisted.
 
 Because the default SSH login credentials are well known and present in various CVE listings, it would be strongly recommended to not have SSH permanently enabled, or alternatively use public key authentication and disable password authentication entirely.
