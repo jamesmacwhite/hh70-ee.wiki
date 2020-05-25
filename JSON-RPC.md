@@ -2,13 +2,13 @@ Similar to the HH40, HH70 and other variants, there is a JSON-RPC web API presen
 
 The API is available at: http://192.168.1.1/jrd/webapi
 
-Some methods don't require authentication and only need a `_TclRequestVerificationKey` and `Referer` value. Others require authentication and in addition to these headers, will also require passing a valid `_TclRequestVerificationToken` as well as a sensible User-Agent string.
+Some methods don't require authentication and only need a `_TclRequestVerificationKey` and `Referer` value. Others require authentication and in addition to these headers, will also require passing a valid `_TclRequestVerificationToken` as well as a sensible `User-Agent` string.
 
 `_TclRequestVerificationToken` can be obtained from an authenticated session when logging into the web interface with a web browser. It will be present in the request headers when viewing any settings page when logged in. It will be valid until the session is timed out, when you'll need to log back in to generate another token.
 
 ### Example JSON-RPC methods ###
 
-There are a range of get/set calls which can be sent. Here are a few examples of querying the JSON-RPC API.
+There are a range of get/set methods which can be sent. Here are a few examples of querying the JSON-RPC API.
 
 ```
 curl --location --request POST 'http://192.168.1.1/jrd/webapi' \
@@ -92,3 +92,5 @@ Last Changed Author: jacky.cheng
 Last Changed Rev: 10754
 Binary file (standard input) matches
 ```
+
+Apologies in advance for potentially doxing any Alcatel employees.
