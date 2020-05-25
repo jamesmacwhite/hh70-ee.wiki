@@ -8,7 +8,7 @@ Some methods don't require authentication and only need a `_TclRequestVerificati
 
 ### Example JSON-RPC methods ###
 
-There are a range of get/set calls which can be sent.
+There are a range of get/set calls which can be sent. Here are a few examples of querying the JSON-RPC API.
 
 ```
 curl --location --request POST 'http://192.168.1.1/jrd/webapi' \
