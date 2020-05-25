@@ -1073,3 +1073,64 @@ Hardware	: Qualcomm (Flattened Device Tree)
 Revision	: 0000
 Serial		: 0000000000000000
 ```
+### `/etc/fw_env.config`
+
+```
+/dev/mtd5 0x0 0x00010000 0x00010000 1
+```
+
+### `/proc/meminfo`
+
+```
+MemTotal:         236232 kB
+MemFree:           72924 kB
+MemAvailable:     114784 kB
+Buffers:            7328 kB
+Cached:            28816 kB
+SwapCached:            0 kB
+Active:            85408 kB
+Inactive:          16576 kB
+Active(anon):      66292 kB
+Inactive(anon):      124 kB
+Active(file):      19116 kB
+Inactive(file):    16452 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+HighTotal:             0 kB
+HighFree:              0 kB
+LowTotal:         236232 kB
+LowFree:           72924 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+AnonPages:         65892 kB
+Mapped:             4216 kB
+Shmem:               576 kB
+Slab:              43744 kB
+SReclaimable:      13948 kB
+SUnreclaim:        29796 kB
+KernelStack:         848 kB
+PageTables:          592 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:      118116 kB
+Committed_AS:      99964 kB
+VmallocTotal:     761856 kB
+VmallocUsed:       19080 kB
+VmallocChunk:     689636 kB
+
+```
+
+### `/proc/version`
+
+```
+Linux version 3.14.43 (kang.chen@TctSwd) (gcc version 4.8.3 (OpenWrt/Linaro GCC 4.8-2014.01 unknown) ) #31 SMP PREEMPT Sat Dec 15 15:11:46 CST 2018
+```
+
+### `/proc/cmdline`
+
+```
+rootwait clk_ignore_unused
+```
