@@ -1,0 +1,3 @@
+The modem portion of the 4GEE Home Router is accessible through either `192.168.225.1` or the IPv4 address displayed in the web interface, for the 4GEE Home Router this is usually an IPv4 address of `19.x.x.x` when using IPv4 and IPv4v6 mode.
+
+There are specific firewall preventing connections on services like SSH and telnet on 192.168.225.1, but you can either connect to the modem by logging into the 4GEE Home Router itself first or just directly connecting to the 119.x.x.x` modem IP.
