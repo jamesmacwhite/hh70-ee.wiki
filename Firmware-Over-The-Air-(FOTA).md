@@ -1,8 +1,8 @@
-The use of FOTA for this variant behaves strangely. Using `tcpdump` it appears the online update feature in the EE firmware is tied to Alcatel infrastructure in some way, but logs suggest the firmware check call doesn't work for this variant.
+The use of FOTA for this variant behaves strangely. Using `tcpdump` it appears the online update feature in the EE firmware is tied to Alcatel infrastructure in some way, but logs suggest the firmware update check request doesn't work for this specific variant of router.
 
-Below is the logs for the FOTA client. The check request returns a 404 error, although online update checks in the web interface state "No updates available". My IMEI has been replaced with a placeholder as this is sent in cleartext as a query parameter.
+Below is the logs for the FOTA client. The check request returns a 404 error, although the response from this request in the EE web interface states "No updates available". My IMEI has been replaced with a placeholder as this is sent in cleartext as a query parameter.
 
-The log file is present in `/cache/fota/_fota.log`
+The FOTA log file is present in `/cache/fota/_fota.log`
 
 ```
 2020/05/24 15:45:25 [INFO]    ############################################################
@@ -51,4 +51,4 @@ Connection: close
 2020/05/24 15:45:28 [INFO]    O.T.U. Library has been shutdown!
 ```
 
-It is known that EE have the ability to push firmware to the 4GEE Home Router directly, they appear to use the IMEI as a way to pinpoint devices for pushing builds. This has been done in the past with security researchers who have reported vulnerabilities and EE have pushed test/beta builds to indiviuals.
+It is known that EE have the ability to push firmware to the 4GEE Home Router directly, they appear to use the IMEI as a way to pinpoint devices for pushing builds. This has been done in the past with security researchers who have reported vulnerabilities and EE have pushed test/beta builds to individuals without having to do a manual firmware update/flash.
