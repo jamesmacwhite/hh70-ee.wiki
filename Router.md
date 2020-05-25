@@ -91,7 +91,7 @@ config switch_ext
 
 ### `/etc/config/firewall`
 
-The router implements several default firewall rules from OpenWrt and some custom ones that mainly prevent direct access to various services through the modem IP `192.168.225.1`.
+The router implements several default firewall rules from OpenWrt and some custom ones that mainly preventing direct access to various services through the modem IP `192.168.225.1`.
 
 ```
 config defaults
