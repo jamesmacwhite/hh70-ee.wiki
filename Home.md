@@ -2,7 +2,7 @@ The EE HH70VB is a variant of the Alcatel HH70 router specifically designed for 
 
 https://shop.ee.co.uk/dongles/pay-monthly-mobile-broadband/4gee-router/details
 
-The router is running a version of OpenWrt 14.07 (Barrier Breaker).
+The router is running a (OLD!) version of OpenWrt 14.07 (Barrier Breaker).
 
 ```
 DISTRIB_ID="OpenWrt"
