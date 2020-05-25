@@ -21,4 +21,4 @@ Note: These are DNS64 resolvers and will return a NAT64 address for IPv4 only we
 2a01:4c8:f000:1::2
 ```
 
-Both IPv4 and IPv6 DNS resolvers will only work within the EE network. Querying these DNS servers outside of EE will fail.
+Both IPv4 and IPv6 DNS resolvers will only work within the EE network. Querying these DNS servers outside of EE will fail as is common with various ISP DNS servers.
