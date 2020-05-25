@@ -1,8 +1,8 @@
 The EE variant of the HH70, includes features/setting pages originally part of the Alcatel firmware. EE have removed these from the web interface navigation, but they are still present in the firmware builds. Most features/settings pages are functional.
 
-To access these hidden setting pages, replace the "pageName" placeholder with any of the following:
+To access these hidden setting pages, replace the "pageName" placeholder with any of the following values below and access through your web browser when authenticated:
 
-http://192.168.1.1/index.html#/**pageName**
+http://192.168.1.1/index.html#/pageName
 
 `diagnostic`
 
