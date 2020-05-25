@@ -13,7 +13,3 @@ DISTRIB_TARGET="ipq806x/generic"
 DISTRIB_DESCRIPTION="OpenWrt Barrier Breaker unknown"
 DISTRIB_TAINTS="no-all busybox override"
 ```
-
-### SSH access
-
-SSH access was disabled for customers since firmware _HH70_E1_02.00_21_. Leveraging short comings in the backup and restore feature you can overwrite config files within the `/etc/config` path on the router filesystem by crafting your own backup.tar.gz payload and hex editing it in the original configure.bin file. To regain SSH access you can use this to overwrite the existing dropbear config with the enable config value set to `1`, to enable the dropbear daemon again.
