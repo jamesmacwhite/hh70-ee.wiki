@@ -1127,7 +1127,6 @@ VmallocChunk:     689636 kB
 
 ```
 ttyMSM0              -W- (EC p  )  251:0
-
 ```
 
 ### `/proc/version`
