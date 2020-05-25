@@ -6,7 +6,7 @@ Some methods don't require authentication and only need a `_TclRequestVerificati
 
 `_TclRequestVerificationToken` can be obtained from an authenticated session when logging into the web interface with a web browser. It will be present in the request headers when viewing any settings page when logged in. It will be valid until the session is timed out, when you'll need to log back in to generate another token.
 
-### Example JSON-RPC methods: ###
+### Example JSON-RPC methods ###
 
 There are a range of get/set calls which can be sent.
 
