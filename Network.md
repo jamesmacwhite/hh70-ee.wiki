@@ -1,3 +1,20 @@
+### netstat (router)
+
+```
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+tcp        0      0 192.168.2.1:80          0.0.0.0:*               LISTEN      8343/webs
+tcp        0      0 0.0.0.0:53              0.0.0.0:*               LISTEN      1624/dnsmasq
+tcp        0      0 192.168.2.1:22          0.0.0.0:*               LISTEN      9102/dropbear
+tcp        0      0 :::53                   :::*                    LISTEN      1624/dnsmasq
+tcp        0      0 2a01:4c8:c55:6965:3487:9aff:fe9c:c51f:22 :::*                    LISTEN      9102/dropbear
+udp        0      0 0.0.0.0:53              0.0.0.0:*                           1624/dnsmasq
+udp        0      0 0.0.0.0:67              0.0.0.0:*                           1624/dnsmasq
+udp        0      0 :::546                  :::*                                1019/odhcp6c
+udp        0      0 :::547                  :::*                                8144/odhcpd
+udp        0      0 :::53                   :::*                                1624/dnsmasq
+```
+
 ### netstat (modem)
 
 ```
