@@ -20,3 +20,5 @@ Note: These are DNS64 resolvers and will return a NAT64 address for IPv4 only we
 2a01:4c8:f000:1::1
 2a01:4c8:f000:1::2
 ```
+
+These DNS resolvers will only work within the EE network. Querying these DNS servers outside of EE will fail.
