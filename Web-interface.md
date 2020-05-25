@@ -25,5 +25,6 @@ curl -v http://192.168.1.1/index.html
 < Last-modified: Tue Oct 23 07:08:21 2018
 < Content-length: 789
 < Content-type: text/html
+```
 
 The web interface itself is served by a custom binary called `webs`. This runs as a daemon in the background.
