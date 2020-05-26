@@ -131,3 +131,22 @@ Chain OUTPUT (policy ACCEPT 997K packets, 142M bytes)
     0     0 DROP       tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:5555
     0     0 DROP       tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:5555
 ```
+
+### `ip6tables`
+
+```
+root@mdm9640:~# ip6tables -vnL
+Chain INPUT (policy ACCEPT 40769 packets, 2937K bytes)
+ pkts bytes target     prot opt in     out     source               destination
+    0     0 DROP       tcp      *      *       ::/0                 ::/0                 multiport dports 22,23
+    0     0 DROP       tcp      *      *       ::/0                 ::/0                 multiport dports 22,23
+
+Chain FORWARD (policy ACCEPT 35640 packets, 48M bytes)
+ pkts bytes target     prot opt in     out     source               destination
+
+Chain OUTPUT (policy ACCEPT 87029 packets, 6459K bytes)
+ pkts bytes target     prot opt in     out     source               destination
+
+Chain natctrl_tether_counters (0 references)
+ pkts bytes target     prot opt in     out     source               destination
+```
