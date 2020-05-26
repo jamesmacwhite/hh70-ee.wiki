@@ -29,16 +29,6 @@ tmpfs                   512.0K         0    512.0K   0% /dev
 
 The only way to run additional binaries on this router, would be to statically cross compile them and upload via SCP, however as there is very little space left (only around 100 KB available) you won't be able to fit much more into the flash space.
 
-### `/etc/opkg.conf`
-
-```
-src/gz barrier_breaker http://downloads.openwrt.org/snapshots/trunk/ipq806x/packages
-dest root /
-dest ram /tmp
-lists_dir ext /var/opkg-lists
-option overlay_root /overlay
-```
-
 ### `opkg list-installed`
 
 ```
