@@ -1,5 +1,7 @@
 The opkg.conf is broken as the original src path no longer works (HTTP 404).
 
+### `/etc/opkg.conf`
+
 ```
 src/gz barrier_breaker http://downloads.openwrt.org/snapshots/trunk/ipq806x/packages
 dest root /
