@@ -99,6 +99,8 @@ udp        0      0 0.0.0.0:138             0.0.0.0:*                           
 udp        0      0 fe80::dc5e:e1ff:fe65:5854:53 :::*                                2738/dnsmasq
 ```
 
+**WARNING:** Attempting to connect with adb on port 5555 will cause the modem to disconnect requiring a reboot of the router itself to have connectivity again.
+
 ### `iptables`
 
 From nmap scans we can see some ports are filtered on the modem side, this is due to iptables firewall rules. However, this is less of an issue as you can access the modem through the SSH and then get to the filtered services directly. You can also flush the iptables chains to drop the firewall, but this would not be recommended and should only be done on a temporary basis.
