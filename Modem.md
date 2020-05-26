@@ -1,8 +1,8 @@
-The Qualcomm MDM9640 portion is accessible through either `192.168.225.1` or the IPv4 address displayed in the web interface, for the 4GEE Home Router this is usually an IPv4 address of `19.x.x.x` when using IPv4 and IPv4v6 mode.
+The Qualcomm MDM9640 portion is accessible through either `192.168.225.1` or the IPv4 address displayed in the web interface, for the 4GEE Home Router this is usually an IPv4 address of `19.x.x.x` when using IPv4 and IPv4v6 mode. The modem OS is Android based.
 
-[There are specific firewall rules](https://github.com/jamesmacwhite/hh70-ee/wiki/Router#etcconfigfirewall) on the router side preventing connections on services like SSH and telnet on `192.168.225.1`, but you can either connect to the modem by logging into the 4GEE Home Router itself first or just directly connecting to the `19.x.x.x` modem IP, which doesn't have firewall rules for telnet, SSH etc.
+[There are specific firewall rules](https://github.com/jamesmacwhite/hh70-ee/wiki/Router#etcconfigfirewall) on the router side preventing connections on services like SSH and telnet on `192.168.225.1`, but you can either connect to the modem by logging into the 4GEE Home Router itself first (bypasses the firewall zone) or just directly connecting to the `19.x.x.x` modem IP, which doesn't have firewall rules for telnet, SSH etc. The [root login details] (https://github.com/jamesmacwhite/hh70-ee/wiki/Default-login-info) for the modem are the same as the router.
 
-Below are nmap scans of the two IP addresses with the default firewall rules in place, note the filtered state with `192.168.225.1`
+Below are nmap scans of the two IP addresses with the default firewall rules in place, note the filtered state with both IP addresses.
 
 ```
 root@linksys-wrt3200acm:~# nmap -sT -v 192.168.225.1
@@ -101,7 +101,7 @@ udp        0      0 fe80::dc5e:e1ff:fe65:5854:53 :::*                           
 
 ### `iptables`
 
-From nmap scans we can see some ports are filtered on the modem, this is due to iptables firewall rules. However, this is less of an issue as you can access the modem through the SSH and then get to the filtered services.
+From nmap scans we can see some ports are filtered on the modem side, this is due to iptables firewall rules. However, this is less of an issue as you can access the modem through the SSH and then get to the filtered services directly. You can also flush the iptables chains to drop the firewall, but this would not be recommended and should only be done on a temporary basis.
 
 ```
 root@mdm9640:~# iptables -vnL
