@@ -4,7 +4,7 @@ The router web interface looks like it has been rebranded by EE with various mod
 
 The web interface is heavily built with JavaScript using Vue.js. The [JSON-RPC API](https://github.com/jamesmacwhite/hh70-ee/wiki/JSON-RPC) is used to retrieve and save form input data. Because of this a lot of the functionality and general construction of the web interface is available to be viewed in the build.js file included without having to reverse engineer binaries, as it is mostly client side JavaScript. CGI-bin scripts are not used from what I can tell.
 
-The [GoAhead Web Server](https://www.embedthis.com/goahead/) serves the web interface itself. You can spot this in the 'Server:' HTTP header when viewing any responses.
+The [GoAhead Web Server](https://www.embedthis.com/goahead/) serves the web interface itself. You can spot this in the `Server:` HTTP header when viewing any responses.
 
 ```
 curl -v http://192.168.1.1/index.html
