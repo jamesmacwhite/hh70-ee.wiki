@@ -1,6 +1,6 @@
 The Qualcomm MDM9640 portion is accessible through either `192.168.225.1` or the IPv4 address displayed in the web interface, for the 4GEE Home Router this is usually an IPv4 address of `19.x.x.x` when using IPv4 and IPv4v6 mode.
 
-[There are specific firewall rules](https://github.com/jamesmacwhite/hh70-ee/wiki/Router#etcconfigfirewall) preventing connections on services like SSH and telnet on `192.168.225.1`, but you can either connect to the modem by logging into the 4GEE Home Router itself first or just directly connecting to the `19.x.x.x` modem IP, which doesn't have firewall rules for telnet, SSH etc.
+[There are specific firewall rules](https://github.com/jamesmacwhite/hh70-ee/wiki/Router#etcconfigfirewall) on the router side preventing connections on services like SSH and telnet on `192.168.225.1`, but you can either connect to the modem by logging into the 4GEE Home Router itself first or just directly connecting to the `19.x.x.x` modem IP, which doesn't have firewall rules for telnet, SSH etc.
 
 Below are nmap scans of the two IP addresses with the default firewall rules in place, note the filtered state with `192.168.225.1`
 
@@ -97,4 +97,37 @@ udp        0      0 192.168.225.255:138     0.0.0.0:*                           
 udp        0      0 192.168.225.1:138       0.0.0.0:*                           558/nmbd
 udp        0      0 0.0.0.0:138             0.0.0.0:*                           558/nmbd
 udp        0      0 fe80::dc5e:e1ff:fe65:5854:53 :::*                                2738/dnsmasq
+```
+
+### `iptables`
+
+From nmap scans we can see some ports are filtered on the modem, this is due to iptables firewall rules. However, this is less of an issue as you can access the modem through the SSH and then get to the filtered services.
+
+```
+root@mdm9640:~# iptables -vnL
+Chain INPUT (policy ACCEPT 1687K packets, 182M bytes)
+ pkts bytes target     prot opt in     out     source               destination
+    0     0 DROP       udp  --  *      *       0.0.0.0/0            0.0.0.0/0            udp dpt:7755
+   15   804 DROP       tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            multiport dports 7777,5555
+    0     0 DROP       udp  --  *      *       0.0.0.0/0            0.0.0.0/0            udp dpt:7755
+   68  3744 DROP       tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            multiport dports 7777,5555
+    0     0 DROP       tcp  --  rmnet_data0 *       0.0.0.0/0            0.0.0.0/0            tcp dpt:443
+    0     0 DROP       tcp  --  rmnet_data0 *       0.0.0.0/0            0.0.0.0/0            tcp dpt:80
+    0     0 DROP       tcp  --  rmnet_data0 *       0.0.0.0/0            0.0.0.0/0            multiport dports 139,22,23,445,2016
+    0     0 DROP       udp  --  rmnet_data0 *       0.0.0.0/0            0.0.0.0/0            multiport dports 54,67,137,138
+    0     0 DROP       tcp  --  rmnet_data0 *       0.0.0.0/0            0.0.0.0/0            multiport dports 80,443
+   13   520 DROP       icmp --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 13
+    0     0 DROP       tcp  --  rmnet_data0 *       0.0.0.0/0            0.0.0.0/0            multiport dports 139,22,23,445,2016
+    0     0 DROP       udp  --  rmnet_data0 *       0.0.0.0/0            0.0.0.0/0            multiport dports 54,67,137,138
+    0     0 DROP       tcp  --  rmnet_data0 *       0.0.0.0/0            0.0.0.0/0            multiport dports 80,443
+    0     0 DROP       icmp --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 13
+
+Chain FORWARD (policy ACCEPT 79575 packets, 6690K bytes)
+ pkts bytes target     prot opt in     out     source               destination
+   30  1368 DROP       tcp  --  bridge0 *       0.0.0.0/0            0.0.0.0/0            state INVALID
+
+Chain OUTPUT (policy ACCEPT 997K packets, 142M bytes)
+ pkts bytes target     prot opt in     out     source               destination
+    0     0 DROP       tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:5555
+    0     0 DROP       tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:5555
 ```
