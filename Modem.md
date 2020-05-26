@@ -103,7 +103,7 @@ udp        0      0 fe80::dc5e:e1ff:fe65:5854:53 :::*                           
 
 ### `iptables`
 
-From nmap scans we can see some ports are filtered on the modem side, this is due to iptables firewall rules. However, this is less of an issue as you can access the modem through the SSH and then get to the filtered services directly. You can also flush the iptables chains to drop the firewall, but this would not be recommended and should only be done on a temporary basis.
+From nmap scans we can see some ports are filtered on the modem side, this is due to iptables firewall rules. However, this is less of an issue as you can access the modem through SSH with the root user and then get to the filtered services directly. You can also flush the iptables chains to drop the firewall, but this would not be recommended and should only be done on a temporary basis.
 
 ```
 root@mdm9640:~# iptables -vnL
