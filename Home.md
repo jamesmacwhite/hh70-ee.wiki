@@ -1,4 +1,11 @@
-The EE HH70VB is a variant of the Alcatel HH70 router specifically designed for EE 4G mobile broadband. It's official desgination is HH70VB-2XE8GBX. It is a router/modem combo unit.
+The HH70VB (marketed by [EE](https://ee.co.uk) as the 4GEE Home Router) is a variant of the Alcatel HH70 router specifically designed for the EE mobile broadband network. It's official designation by Alcatel is HH70VB-2XE8GBX.
+
+The 4GEE Home Router is a modem/router combo unit. 
+
+* **Ethernet**: 2x Ethernet ports. 1x WAN/LAN, 1x LAN
+* **Wireless**: Dual band 2.4 GHz and 5.0 GHz wireless with support for 802.11bgn and 802.11ac.
+* **USB**: 1x USB 2.0 port for mass storage or printer sharing
+* **External antenna**: 2x SMA antenna connectors for external antenna for boosting 4G signal
 
 https://shop.ee.co.uk/dongles/pay-monthly-mobile-broadband/4gee-router/details
 
