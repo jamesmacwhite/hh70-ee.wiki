@@ -10,7 +10,7 @@ DISTRIB_DESCRIPTION="OpenWrt Barrier Breaker unknown"
 DISTRIB_TAINTS="no-all busybox override"
 ```
 
-The running kernel version is `3.14.43`
+The running kernel version is `3.14.43`.
 
 ### `/etc/config/network`
 
