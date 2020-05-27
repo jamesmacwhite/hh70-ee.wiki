@@ -12,7 +12,7 @@ In addition, `109.249.185.230` and `109.249.185.231` also appear to be working D
 
 ### IPv6 DNS resolvers
 
-Through IPv6 autoconfiguration, the followed IPv6 DNS servers are provided to clients.
+Through IPv6 autoconfiguration, the following IPv6 DNS servers are provided to clients.
 
 **Note:** These are DNS64 resolvers and will return a NAT64 address for IPv4 only websites.
 
