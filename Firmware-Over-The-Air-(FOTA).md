@@ -1,6 +1,6 @@
 The use of FOTA for this variant behaves strangely. Using `tcpdump` it appears the online update feature in the EE firmware is tied to Alcatel/TCT Mobile infrastructure in some way, but logs suggest the firmware update check request doesn't work for this specific variant of router.
 
-Below is the logs for the FOTA client. The check request returns a 404 error, although the ultimate response from this request in the EE web interface states "No updates available". My IMEI has been replaced with a placeholder as this is sent in cleartext as a query parameter.
+Below is the logs for the FOTA client. The check request returns a 404 error, although the response from this request in the EE web interface states "No updates available". My IMEI has been replaced with a placeholder as this is sent in cleartext as a query parameter.
 
 The FOTA log file is present in `/cache/fota/_fota.log`
 
