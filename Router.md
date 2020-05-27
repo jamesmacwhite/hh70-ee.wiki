@@ -1,3 +1,17 @@
+The router OS is a modified version of OpenWrt and is based off 14.07 Barrier Breaker release branch. The revision identifies as unknown.
+
+```
+DISTRIB_ID="OpenWrt"
+DISTRIB_RELEASE="Bleeding Edge"
+DISTRIB_REVISION="unknown"
+DISTRIB_CODENAME="barrier_breaker"
+DISTRIB_TARGET="ipq806x/generic"
+DISTRIB_DESCRIPTION="OpenWrt Barrier Breaker unknown"
+DISTRIB_TAINTS="no-all busybox override"
+```
+
+The running kernel version is `3.14.43`
+
 ### `/etc/config/network`
 
 ```
