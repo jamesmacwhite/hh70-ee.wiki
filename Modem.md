@@ -99,7 +99,7 @@ udp        0      0 0.0.0.0:138             0.0.0.0:*                           
 udp        0      0 fe80::dc5e:e1ff:fe65:5854:53 :::*                                2738/dnsmasq
 ```
 
-**WARNING:** Attempting to connect with adb on port 5555 will cause the modem to disconnect requiring a reboot of the router itself to have connectivity again.
+**WARNING:** Attempting to connect with adb on port 5555 will cause the modem to disconnect requiring a full reboot to have connectivity again.
 
 ### `iptables`
 
