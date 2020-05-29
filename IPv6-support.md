@@ -16,8 +16,8 @@ EE firewall unsolicited IPv6 inbound traffic on their 4G network. The primary re
 
 ### IPv6 graceful fallback
 
-EE does not appear to gracefully fallback to IPv4 if the IPv6 connection fails. This was tested using ipv6-speedtest.com.
+EE does not appear to gracefully fallback to IPv4 if the IPv6 connection fails. This was tested using [ipv6-test.com](https://ipv6-test.com).
 
 ![ipv6-test.com result](https://i.ibb.co/j43SWDj/ee-ipv6-fallback.jpg)
 
-This means if a website publishes an IPv6 DNS record but the IPv6 connectivity is misconfigured or doesn't work properly, that website/service is likely to appear down for EE mobile IPv6 users.
+This means if a website publishes an IPv6 DNS record but the IPv6 connectivity is misconfigured or doesn't work properly, that website/service is likely to appear down for EE mobile IPv6 users. The reason for the lack of fallback could be due NAT64.
