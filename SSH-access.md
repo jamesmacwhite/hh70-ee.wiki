@@ -6,7 +6,7 @@ To regain SSH access you can abuse the restore functionality to overwrite the ex
 
 I also discovered an easier way to enable SSH after gaining root access through the above method. Alcatel or EE have wrote a hotplug button event trigger to enable dropbear! This is achieved by holding the WPS button for 15 or more seconds and then releasing it. The hotplug event below checks for the WPS button press event and the duration it has been held down for. If all the conditions are met, the dropbear config is modified and the daemon started without rebooting.
 
-```
+```sh
 #!/bin/sh
 logger the button was $BUTTON and the action was $ACTION the time is $SEEN
 
