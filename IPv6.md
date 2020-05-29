@@ -13,3 +13,11 @@ This gives you dual stack connectivity by allocating an IPv6 prefix alongside IP
 ### IPv6 inbound firewall ###
 
 EE firewall unsolicited IPv6 inbound traffic on their 4G network. The primary reason for this is to prevent unnecessary data usage as a lot of 4G customers will have limited data plans. This means you will not be able to host any services behind an EE 4G IPv6 address. The firewall block is being done in their core network. Even if you drop the firewall on the 4GEE Home Router itself, it doesn't matter, as the firewall rules are being applied higher up in the network than the CPE (Customer Premises Equipment) itself. Certain IPv6 traffic like ICMPv6, Router Advertisements and other essential IPv6 traffic are permitted between EE IPv6 prefixes but will not respond outside of the EE network.
+
+### IPv6 graceful fallback
+
+EE does not appear to gracefully fallback to IPv4 if the IPv6 connection fails. This was tested using ipv6-speedtest.com.
+
+![ipv6-test.com result](https://i.ibb.co/j43SWDj/ee-ipv6-fallback.jpg)
+
+This means if a website publishes an IPv6 DNS record but the IPv6 connectivity is misconfigured or doesn't work properly, that website/service is likely to appear down for EE mobile IPv6 users.
