@@ -1,1 +1,1 @@
-Unofficial documentation, not affiliated with Alcatel or EE.
+Unofficial documentation, not affiliated with Alcatel or EE. No copyright or property rights infringement intended.
