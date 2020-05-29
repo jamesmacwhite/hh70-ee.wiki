@@ -21,6 +21,6 @@ The timing is key as the duration must be a minimum of 15 seconds to trigger thi
 
 The uci set command doesn't actually change the config because the hotplug is missing `uci commit dropbear` to apply the change to the dropbear config itself, however as the service itself is started this is less of a problem and you can the go ahead and enable it permanently once you've done the button press sequence. As the router is using OpenWrt, the filesystem is writable in most areas so changes can be persisted.
 
-#### Securing SSH access
+### Securing SSH access
 
 Because the default SSH login credentials are well known and present in various CVE listings, it would be strongly recommended to not have SSH permanently enabled, or alternatively use [public key authentication](https://openwrt.org/docs/guide-user/security/dropbear.public-key.auth) and disable password authentication entirely.
