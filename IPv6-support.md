@@ -1,10 +1,10 @@
-The 4GEE Home Router supports IPv6, however in the default in IPv4v6 mode, it doesn't appear to allocate an IPv6 address without forcing it. I'm not sure why either. I don't know if this is by design or a quirk in the firmware as most 4G mobile devices with IPv6 support do this automatically.
+The 4GEE Home Router supports IPv6, however in the default in IPv4v6 mode, the 4GEE Home Router doesn't appear to allocate an IPv6 prefix without forcing it. I'm not entirely sure why either. I don't know if this is by design or a quirk in the firmware as most 4G mobile devices with IPv6 support do this automatically.
 
 To have both IPv4 and IPv6 as "dual stack" you need to follow this sequence:
 
-1. Disconnect through the web interface by going to http://192.168.1.1/index.html#/internetStatus
-2. Go to Setup > Data Connection http://192.168.1.1/index.html#/mobileConnection and change the Connect IP mode to `IPv6`
-3. Go back to http://192.168.1.1/index.html#/internetStatus and connect. Wait for an IPv6 address prefix to be allocated. You'll know this has happened you see an IPv6 address on the status page.
+1. Disconnect through the [web interface](http://192.168.1.1/index.html#/internetStatus)
+2. Go to [Setup > Data Connection](http://192.168.1.1/index.html#/mobileConnection) and change the Connect IP mode to `IPv6`
+3. Go back to the [Status tab](http://192.168.1.1/index.html#/internetStatus) and connect. Wait for an IPv6 prefix to be allocated. You'll know this has happened you see an IPv6 address on the status page.
 4. Disconnect again, go back to the page in step 2, but this time set the Connect IP mode back to `IPv4v6`
 5. Connect again from the status page and wait, you should see another IPv6 prefix allocated alongside your IPv4 address which will be something like `19.x.x.x`.
 
