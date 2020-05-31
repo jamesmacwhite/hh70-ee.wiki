@@ -1,8 +1,8 @@
-The EE variant of the Alcatel HH70VB, includes features/setting pages originally part of the Alcatel firmware. EE have removed these from the web interface navigation, but they are still present and accessible in the firmware builds. Most features/settings pages are functional.
+The EE branded variant of the Alcatel HH70VB, includes features/setting pages originally part of the Alcatel firmware. EE have removed these from the web interface navigation, but they are still present and accessible in the firmware builds. Most features/settings pages are functional.
 
-To access these hidden setting pages, replace the "pageName" placeholder with any of the following values below and access through your web browser when authenticated as normal.
+To access these hidden setting pages, replace the "pageName" placeholder with any of the following page name values below and access through your web browser when authenticated as normal.
 
-http://192.168.1.1/index.html#/pageName
+```http://192.168.1.1/index.html#/pageName```
 
 | Page name         | Description
 |:-------------     |:-------------
