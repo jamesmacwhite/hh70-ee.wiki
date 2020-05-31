@@ -2,7 +2,9 @@ The EE branded variant of the Alcatel HH70VB, includes features/setting pages or
 
 To access these hidden setting pages, replace the "pageName" placeholder with any of the following page name values below and access through your web browser when authenticated as normal.
 
-```http://192.168.1.1/index.html#/pageName```
+```
+http://192.168.1.1/index.html#/pageName
+```
 
 | Page name         | Description
 |:-------------     |:-------------
