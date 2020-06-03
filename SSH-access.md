@@ -23,4 +23,4 @@ The uci set command doesn't actually change the config because the hotplug is mi
 
 ### Securing SSH access
 
-Because the default SSH login credentials are well known and present in various CVE listings, it would be strongly recommended to not have SSH permanently enabled, or alternatively use [public key authentication](https://openwrt.org/docs/guide-user/security/dropbear.public-key.auth) and disable password authentication entirely.
+Because the default SSH login credentials are well known and present in various CVE listings, it would be strongly recommended to not have SSH permanently enabled, or alternatively use [public key authentication](https://openwrt.org/docs/guide-user/security/dropbear.public-key.auth) and disable password authentication entirely. You can disable password authentication on the router side without any problems or side effects, however due to several hardcoded `sshpass` calls to the modem IP `192.168.225.1` it would not be advisable to change the password for the modem as this may break functionality.
