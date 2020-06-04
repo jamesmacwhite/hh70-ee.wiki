@@ -5,16 +5,15 @@ Username: root
 Password: oelinux123
 ```
 
-This is also the same for accessing the modem. This was originally discovered in the `core_app` binary:
+This is also the same for accessing the modem side. This was originally discovered in the `core_app` binary where there are several `sshpass` calls to the modem IP.
 
 ```
-root@4gee-home-router:/# strings /usr/bin/core_app | grep '192.168.225.1'
-192.168.225.1
+root@4gee-home-router:~/.ssh# strings /usr/bin/core_app | grep 'oelinux123'
 sshpass -p oelinux123 scp root@192.168.225.1:%s %s
 sshpass -p oelinux123 scp %s root@192.168.225.1:%s
 ```
 
-There is also a reference to the oelinux123 password in the `/rom/sbin/module_execute`
+There is also a reference to the _oelinux123_ password in the `/rom/sbin/module_execute`
 
 ```
 #! /bin/ash
