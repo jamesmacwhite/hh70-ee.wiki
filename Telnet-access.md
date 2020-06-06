@@ -43,4 +43,10 @@ do
         start-stop-daemon -S -b -a /usr/bin/webs
     fi
 done
-``` 
+```
+
+The `enable_telnet` environment variable can be set through fw_setenv with:
+
+```
+fw_setenv enable_telnet 1
+```
