@@ -23,6 +23,28 @@ The timing is key as the duration must be a minimum of 15 seconds to trigger thi
 
 The uci set command doesn't actually change the config because `uci commit dropbear` is missing and is required to apply the change to the dropbear config itself, however as the service itself is started this is less of a problem and you can the go ahead and enable it permanently once you've done the button press sequence. As the router is using OpenWrt, the filesystem is writable in most areas so changes can be persisted.
 
+### -ash: cat: not found bug
+
+When logging into the 4GEE Home Router, you will notice `-ash: cat: not found` is displayed in the console session. This is due to a line within `/etc/profile`. You can comment out the second line where the `cat /etc/banner` command is called to fix the error. You can also display set a banner through the dropbear configuration.
+
+```sh
+#!/bin/sh
+[ -f /etc/banner ] && cat /etc/banner
+
+export PATH=/usr/bin:/usr/sbin:/bin:/sbin:/ipq-resource/bin
+export HOME=$(grep -e "^${USER:-root}:" /etc/passwd | cut -d ":" -f 6)
+export HOME=${HOME:-/root}
+export PS1='\u@\h:\w\$ '
+
+[ -x /bin/more ] || alias more=less
+[ -x /usr/bin/vim ] && alias vi=vim || alias vim=vi
+
+[ -z "$KSH_VERSION" -o \! -s /etc/mkshrc ] || . /etc/mkshrc
+
+[ -x /usr/bin/arp ] || arp() { cat /proc/net/arp; }
+[ -x /usr/bin/ldd ] || ldd() { LD_TRACE_LOADED_OBJECTS=1 $*; }
+```
+
 ### Securing SSH access
 
 Because the default SSH login credentials are well known and present in various CVE listings, it would be strongly recommended to not have SSH permanently enabled, or alternatively use [public key authentication](https://openwrt.org/docs/guide-user/security/dropbear.public-key.auth) and disable password authentication entirely. You can disable password authentication on the router side without any problems or side effects, however due to several hard coded `sshpass` calls to the modem IP `192.168.225.1` it would not be advisable to change the password for the modem as this may break functionality.
