@@ -25,7 +25,7 @@ The uci set command doesn't actually change the config because `uci commit dropb
 
 ### -ash: cat: not found bug
 
-When logging into the 4GEE Home Router, you will notice `-ash: cat: not found` is displayed in the console session. This is due to a line within `/etc/profile`. You can comment out the second line where the `cat /etc/banner` command is called to fix the error. You can also display set a banner through the dropbear configuration.
+When logging into the 4GEE Home Router, you will notice `-ash: cat: not found` is displayed in the console session. This is due to a line within `/etc/profile`. You can comment out the second line where the `cat /etc/banner` command is called to fix the error. You can also set a banner through the dropbear configuration.
 
 ```sh
 #!/bin/sh
