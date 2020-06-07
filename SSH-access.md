@@ -6,9 +6,9 @@ To regain SSH access you can abuse the restore functionality to overwrite the ex
 
 ### WPS hotplug event
 
-I also discovered an easier way to enable SSH after gaining root access through the above method. Alcatel or EE have wrote a hotplug button event trigger to enable the dropbear service. It is present at `/etc/hotplug.d/button/buttons`. This is achieved by holding the WPS button for 15 or more seconds and then releasing it. The hotplug event code that is present checks for the WPS button press event and the duration it has been held down for. If all the conditions are met, the dropbear config is modified and the daemon started without rebooting.
+Alcatel or EE have also wrote a hotplug button event trigger to enable the dropbear service. It is present at `/etc/hotplug.d/button/buttons`. This is achieved by holding the WPS button for 15 or more seconds and then releasing it. The hotplug event code that is present checks for the WPS button press event and the duration it has been held down for. If all the conditions are met, the dropbear config is modified and the daemon started without rebooting.
 
-This hotplug event was found on the _HH70_E1_02.00_24_ firmware. It may not be present in older firmware versions. I have only been able to verify it is not present in _HH70_E1_02.00_18_ but this was the only firmware sample I could find that is [publicly available](https://firmware.gem-flash.com/index.php?a=downloads&b=file&id=68053)
+This hotplug event was found on the _HH70_E1_02.00_24_ firmware. It may not be present in older firmware versions. I have only been able to verify it is not present in _HH70_E1_02.00_18_ but this was the only EE firmware sample I could find that is [publicly available](https://firmware.gem-flash.com/index.php?a=downloads&b=file&id=68053).
 
 ```sh
 #!/bin/sh
