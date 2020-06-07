@@ -301,8 +301,9 @@ config include 'miniupnpd'
 
 ### `/etc/config/wireless`
 
-```
+The default SSID follows the format of `4GEE_Router_` followed by the last 4 digits of the IMEI and then the interface being either `2.4GHz` or `5Ghz`
 
+```
 config wifi-device 'wifi0'
 	option type 'qcawifi'
 	option channel 'auto'
