@@ -12,7 +12,7 @@ option overlay_root /overlay
 
 The updated path would be: https://archive.openwrt.org/snapshots/trunk/ipq806x/generic/packages.
 
-However trying to use opkg to install additional packages doesn't work very well, as `/lib/functions.sh` is missing various function calls needed for opkg and the available flash space is very limited. 
+However trying to use opkg to install additional packages doesn't work very well, as `/lib/functions.sh` is missing various function calls needed for opkg and the remaining available flash space is very small.
 
 ```
 Filesystem                Size      Used Available Use% Mounted on
