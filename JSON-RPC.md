@@ -6,6 +6,17 @@ Some methods don't require authentication and only need a `_TclRequestVerificati
 
 `_TclRequestVerificationToken` can be obtained from an authenticated session when logging into the web interface with a web browser. It will be present in the request headers when viewing any settings page when logged in. It will be valid until the session is timed out, when you'll need to log back in to generate another token.
 
+### Methods ###
+
+| Method name        | Requires token? | Purpose                               |
+| :----------------- |:----------------| :------------------------------------ |
+| GetCurrentLanguage | No              | Returns the set language e.g. `en`    |
+| GetSimStatus       | No              | Returns the state of the SIM card     |
+| GetLoginState      | No              | Return the login state                |
+| GetSystemStatus    | No              | Returns essential network connectivity information like signal strength, roaming etc|
+
+TODO: Document all methods.
+
 ### Example JSON-RPC methods ###
 
 There are a range of get/set methods which can be sent. Here are a few examples of querying the JSON-RPC API.
