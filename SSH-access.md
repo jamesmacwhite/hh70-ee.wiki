@@ -27,7 +27,7 @@ The uci set command doesn't actually change the config because `uci commit dropb
 
 ### -ash: cat: not found bug
 
-When logging into the 4GEE Home Router, you will notice `-ash: cat: not found` is displayed in the console session. This is due to a line within `/etc/profile`. You can comment out or remove the second line where `cat /etc/banner` is called to fix the error as it is being interpreted as a variable not as a command. You can also set a banner properly through the dropbear configuration.
+When logging into the 4GEE Home Router, you will notice `-ash: cat: not found` is displayed in your SSH console when logging in. This is due to a line within `/etc/profile`. You can comment out or remove the second line where `cat /etc/banner` is called to fix the error as it is being interpreted as a variable not as a command. You can also set a banner properly through the dropbear configuration.
 
 ```sh
 #!/bin/sh
@@ -52,6 +52,6 @@ The init.d script of dropbear has `echo 1111111111111` within the `dropbear_inst
 
 ### Securing SSH access
 
-Because the default SSH login credentials are well known and present in various CVE listings, it would be strongly recommended to not have SSH permanently enabled, or alternatively use [public key authentication](https://openwrt.org/docs/guide-user/security/dropbear.public-key.auth) and disable password authentication entirely. You can disable password authentication on the router side without any problems or side effects. 
+Because the default SSH login credentials are well known and present in various CVE listings, it would be strongly recommended to not have SSH permanently enabled, or alternatively use [public key authentication](https://openwrt.org/docs/guide-user/security/dropbear.public-key.auth) and disable password authentication entirely. You can disable password authentication on the router without any problems or side effects. 
 
 However due to several hard coded `sshpass` calls to the modem IP `192.168.225.1` in scripts and binaries, it would not be advisable to change the password for the modem as this may break functionality.
