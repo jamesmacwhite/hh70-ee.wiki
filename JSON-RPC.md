@@ -14,6 +14,65 @@ Some methods don't require authentication and only need a `_TclRequestVerificati
 | GetSimStatus       | No              | Returns the state of the SIM card     |
 | GetLoginState      | No              | Return the login state                |
 | GetSystemStatus    | No              | Returns essential network connectivity information like signal strength, roaming etc|
+|GetDeviceNewVersion |                 | |
+|GetNetworkInfo |                 | |
+|GetWanSettings |                 | |
+|GetWanIsConnInter |                 | |
+|GetSMSStorageState |                 | |
+|GetCallLogCountInfo |                 | |
+|GetActiveData |                 | |
+|GetConnectionSettings |                 | |
+|GetUsageSettings |                 | |
+|GetUsageRecord |                 | |
+|GetNetworkSettings |                 | |
+|GetNetworkRegisterState |                 | |
+|GetProfileList |                 | |
+|GetConnectionState |                 | |
+|GetLanSettings |                 | |
+|GetALGSettings |                 | |
+|getDMZInfo |                 | |
+|GetUpnpSettings |                 | |
+|getPortFwding |                 | |
+|getSmsInitState |                 | |
+|GetSMSListByContactNum |                 | |
+|GetSingleSMS |                 | |
+|GetSendSMSResult |                 | |
+|getSMSAutoRedirectSetting |                 | |
+|GetSMSSettings |                 | |
+|GetDdnsSettings |                 | |
+|GetDynamicRouting |                 | |
+|getIPFilterList |                 | |
+|GetMacFilterSettings |                 | |
+|GetParentalSettings |                 | |
+|GetConnectedDeviceList |                 | |
+|GetAutoValidatePinState |                 | |
+|GetStaticRouting |                 | |
+|getUrlFilterSettings |                 | |
+|GetVPNPassthrough |                 | |
+|getFirewallSwitch |                 | |
+|GetDLNASettings |                 | |
+|GetFtpSettings |                 | |
+|GetSambaSettings |                 | |
+|GetDeviceDefaultRight |                 | |
+|GetBlockDeviceList |                 | |
+|GetLanStatistics |                 | |
+|GetWlanSettings |                 | |
+|GetWlanStatistics |                 | |
+|getCurrentProfile |                 | |
+|GetLanPortInfo |                 | |
+|GetSystemInfo |                 | |
+|GetPasswordChangeFlag |                 | |
+|GetUSBLocalUpdateList |                 | |
+|GetSystemSettings |                 | |
+|GetDeviceUpgradeState |                 | |
+|GetCurrentTime |                 | |
+|GetClientConfiguration |                 | |
+|GetUSSDSendResult |                 | |
+|GetWanCurrentMacAddr |                 | |
+|GetCallLogList |                 | |
+|GetQosSettings |                 | |
+|GetVoicemail |                 | |
+
 
 TODO: Document all methods.
 
