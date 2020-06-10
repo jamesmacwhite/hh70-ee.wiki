@@ -9,5 +9,5 @@ The 4GEE Home Router is a modem/router combo unit supplied by EE as a CPE.
 
 https://shop.ee.co.uk/dongles/pay-monthly-mobile-broadband/4gee-router/details
 
-The latest known version of firmware is: **HH70_E1_02.00_24**. Based on the modified dates of various files/binaries within the root file system, there hasn't been significant changes to the firmware since around October 2018.
+The latest known version of firmware is: **HH70_E1_02.00_24**. Based on the modified dates of various files/binaries within the firmware, there hasn't been significant changes since late 2018.
 
