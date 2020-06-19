@@ -8,7 +8,9 @@ To have both IPv4 and IPv6 as "dual stack" you need to follow this sequence:
 4. Disconnect again, go back to the page in step 2, but this time set the Connect IP mode back to `IPv4v6`
 5. Connect again from the status page and wait, you should see another IPv6 prefix allocated alongside your IPv4 address which will be something like `19.x.x.x`.
 
-This gives you dual stack connectivity by allocating an IPv6 prefix alongside IPv4 through CGNAT. This process will however need be repeated if you reboot your router as IPv4v6 mode doesn't do this by default.
+This will allocate a /64 prefix to your 4GEE Home Router. You cannot obtain anything larger than a /64 so there is no prefix to delegate if you are using this device as a second WAN/configured with another router. The prefix allocated is dynamic however providing the connection to EE is not disconnected the same prefix is held until either disconnecting the SIM or rebooting.
+
+If you do reboot the 4GEE Home Router, you will need to redo the steps above to obtain another IPv6 prefix alongside the IPv4 connectivity.
 
 ### IPv6 inbound firewall ###
 
