@@ -8,13 +8,13 @@ To have both IPv4 and IPv6 as "dual stack" you need to follow this sequence:
 4. Disconnect again, go back to the page in step 2, but this time set the Connect IP mode back to `IPv4v6`
 5. Connect again from the status page and wait, you should see another IPv6 prefix allocated alongside your IPv4 address which will be something like `19.x.x.x`.
 
-This will allocate a /64 prefix to your 4GEE Home Router. You cannot obtain anything larger than a /64 so there is no prefix to delegate if you are using this device as a second WAN/configured with another router. The prefix allocated is dynamic however providing the connection to EE is not disconnected the same prefix is held until either disconnecting the SIM or rebooting.
+This will allocate a /64 prefix to your 4GEE Home Router. You cannot obtain anything larger than a /64. No other prefix delegation is provided if you are using this device as a second WAN/configured with another router. You may be able to potentially relay the /64 in some cases, given you cannot subnet a /64 without breaking SLAAC and a lot of IPv6 configurations that are assumed by devices.
 
-If you do reboot the 4GEE Home Router, you will need to redo the steps above to obtain another IPv6 prefix alongside the IPv4 connectivity.
+If you do reboot the 4GEE Home Router, you will need to redo the steps above to obtain another IPv6 prefix alongside the IPv4 connectivity as it doesn't happen automatically.
 
 ### IPv6 inbound firewall ###
 
-EE firewall unsolicited IPv6 inbound traffic on their 4G network. The primary reason for this is to prevent unnecessary data usage as a lot of 4G customers will have limited data plans. This means you will not be able to host any services behind an EE 4G IPv6 address. The firewall block is being done in their core network. Even if you drop the firewall on the 4GEE Home Router itself, it doesn't matter, as the firewall rules are being applied higher up in the network than the CPE (Customer Premises Equipment) itself. Certain IPv6 traffic like ICMPv6, Router Advertisements and other essential IPv6 traffic to comply with RFC standards are permitted between EE IPv6 prefixes but will not respond outside of the EE network.
+EE firewall unsolicited IPv6 inbound traffic on their 4G network. The primary reason for this is to prevent unnecessary data usage as a lot of 4G customers will have limited data plans. This means you will not be able to host any services behind an EE 4G IPv6 address. The firewall block is being done in their core network. Even if you drop the firewall on the 4GEE Home Router itself entirely, it doesn't matter, as the firewall rules are being applied higher up in the network than the CPE (Customer Premises Equipment) itself. Certain IPv6 traffic like ICMPv6, Router Advertisements and other essential IPv6 traffic to comply with RFC standards are permitted between EE IPv6 prefixes but will not respond outside of the EE network.
 
 ### IPv6 graceful fallback
 
