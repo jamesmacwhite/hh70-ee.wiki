@@ -1,4 +1,4 @@
-The Qualcomm MDM9640 modem is accessible through either `192.168.225.1` or the IPv4 address displayed in the web interface, for the 4GEE Home Router this is usually an IPv4 address of `19.x.x.x` when using IPv4 and IPv4v6 mode. The modem OS is Android based.
+The Qualcomm MDM9640 modem is accessible through either `192.168.225.1` or the IPv4 address displayed in the web interface, for the 4GEE Home Router this is usually the IPv4 address displayed on the status page when using IPv4 and IPv4v6 mode. The modem OS is Android based.
 
 [There are specific firewall rules](https://github.com/jamesmacwhite/hh70-ee/wiki/Router#etcconfigfirewall) on the router side preventing connections to services like SSH and telnet on `192.168.225.1`, but you can either connect to the modem by logging into the 4GEE Home Router itself first (bypasses the firewall zone) or just directly connecting to the assigned IPv4 address usually starting with `19.x.x.x` or `100.x.x.x`, which doesn't have firewall rules for telnet, SSH etc. The [root login details](https://github.com/jamesmacwhite/hh70-ee/wiki/Default-login-info) used by the router are the same for the modem.
 
