@@ -6,7 +6,7 @@ To have both IPv4 and IPv6 as "dual stack" you need to follow this sequence:
 2. Go to [Setup > Data Connection](http://192.168.1.1/index.html#/mobileConnection) and change the Connect IP mode to `IPv6`
 3. Go back to the [Status tab](http://192.168.1.1/index.html#/internetStatus) and connect. Wait for an IPv6 prefix to be allocated. You'll know this has happened you see an IPv6 address on the status page.
 4. Disconnect again, go back to the page in step 2, but this time set the Connect IP mode back to `IPv4v6`
-5. Connect again from the status page and wait, you should see another IPv6 prefix allocated alongside your IPv4 address which will be something like `19.x.x.x` or `100.x.x.x`.
+5. Connect again from the status page and wait, you should see another IPv6 prefix allocated alongside your IPv4 address which will be something like `19.x.x.x`, `100.x.x.x` or `10.x.x.x`.
 
 This will allocate a /64 prefix to your 4GEE Home Router. You cannot obtain anything larger than a /64. No other prefix delegation is provided if you are using this device as a second WAN/configured with another router. You may be able to potentially relay the /64 in some cases, given you cannot subnet a /64 without breaking SLAAC and a lot of IPv6 configurations that are assumed by devices.
 
