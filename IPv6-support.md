@@ -22,4 +22,6 @@ EE does not appear to gracefully fallback to IPv4 if the IPv6 connection fails. 
 
 ![ipv6-test.com result](https://i.ibb.co/j43SWDj/ee-ipv6-fallback.jpg)
 
-This means if a website publishes an IPv6 DNS record but the IPv6 connectivity is misconfigured or doesn't work properly, that website/service is likely to appear down for EE mobile IPv6 users. The reason for the lack of fallback could be due NAT64.
+This means if a website publishes an IPv6 DNS record but the IPv6 connectivity is misconfigured or doesn't work properly, that website/service is likely to appear down for EE mobile IPv6 users.
+
+At some point in 2020, this appears to have changed and IPv6 fallback does appear to work now. Retesting on the 4G EE network, a score of 17/20 is now given. The tests that fail are the reverse DNS and ICMP filtering. The reverse DNS test is minor and not something an EE customer can resolve, given you won't control the IPv6 prefix for rDNS delegation. You are unlikely to need rDNS anyway, given you cannot host inbound services on the 4G network. The ICMP test is due to EE applying ICMP filtering inbound in their network, which again you have no control over.
