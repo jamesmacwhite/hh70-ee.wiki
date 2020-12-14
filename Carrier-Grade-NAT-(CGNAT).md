@@ -6,3 +6,5 @@ Carrier Grade Network Address Translation (CGNAT) is a technology used by a lot 
 * Ping/IP monitoring (not your own IP)
 
 Most if not all websites should work fine with CGNAT. The issue is more around certain applications and services that perform certain connectivity operations which are not handled properly or do not expect CGNAT to be in place.
+
+To avoid CGNAT you would want to look at a service like [Andrews and Arnold L2TP service](https://www.aa.net.uk/broadband/l2tp-service/) or similar where you can establish a tunnel to get an IPv4 address/IPv6 prefix that is directly routed to you. There are also some mobile networks like Three UK, which also offer IPv4 without CGNAT on 4G.
