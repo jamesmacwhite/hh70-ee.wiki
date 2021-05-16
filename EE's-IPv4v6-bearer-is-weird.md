@@ -1,16 +1,26 @@
-True story. EE has a IPv4v6 bearer APN which should in theory provide dual stack connectivity, however this isn't quite true in some cases. On a modern mobile device with IPv6 support, it should work fine, if you start going outside the typical use cases you can come across some interesting finds. If any EE network engineers or the man himself Nick Heatley sees this, please get in touch and explain this weirdness with your network. THANKS!
+True story. EE has a IPv4v6 bearer APN which should in theory provide dual stack connectivity, however this isn't quite true in some cases. On a modern mobile device with IPv6 support, it should work fine and you'll not notice anything major, if you start going outside the typical use cases you can come across some interesting finds. If any EE network engineers or the man himself Nick Heatley sees this, please get in touch and explain this weirdness with your network, thanks!
 
-Quick summary of the available bearer options:
+Quick summary of the available bearer options on EE:
 
-* IPv4 - Heard you like NAT, so EE added more NAT to your NAT. (CGNAT)
-* IPv4v6 - Apparently dual stack, but not all the time. Read more below.
-* IPv6 - If you are an edge lord. Break your connectivity to most of the internet for lolz
+* IPv4 - Heard you like NAT, so EE added more NAT to your NAT (CGNAT basically)
+* IPv4v6 - Apparently dual stack, but not all the time. Read more below
+* IPv6 - Go big with 464XLAT and NAT64 for everything. No IPv4 business here!
 
-EE uses 464XLAT and NAT64. EE's own 4GEE Home Router defaults to this APN configuration but it doesn't allocate any IPv6 address, right... You can force having IPv6 under this configuration by disconnecting from the network setting the APN to IPv6 only and reconnect, then disconnect again and set the APN back to IPv4v6 then connect back to the network one last time and you'll get an IPv6 address in addition to normal IPv4. I am not sure however if this is intended behaviour. It does however allow you have IPv4 connectivity without NAT64, as in you can directly ping and tracert with native IPv4 albeit with CGNAT alongside IPv6. So yeah... I tried this with another modem that's not EE provided and found IPv4v6 did not allow native IPv4 to work simultaneously. The main issue was any IPv4 site needed to be resolved by the EE DNS64 resolvers to provide a "fake IPv6 address", otherwise it won't work. There have been other reports of IPv4v6 not working as expected with the dual stack APN properly on modems that aren't from EE themselves. I dropped over £100 on a Netgear LB2120 to find this out.
+EE uses 464XLAT and NAT64. EE's own 4GEE Home Router defaults to IPv4v6 APN configuration but it doesn't actually allocate any IPv6 address, right... You can force having IPv6 under this configuration by doing the following process:
 
-Connecting to the 4GEE Home Router over WiFi, removing any bespoke VLAN or WAN failover configuration I use, so it's just the EE device in the path. We can see DNS64 in play. 
+1. Disconnect from the EE network, set the APN to IPv6 only
+2. Reconnect under the IPv6 APN and wait for an IPv6 address to be allocated, then disconnect again
+3. Set the APN back to IPv4v6 and connect back to the network one last time 
 
-Firstly someone at EE should set a proper reverse DNS record for their DNS resolvers, seems lazy.
+You'll then get an IPv6 address in addition to an IPv4 address which is through CGNAT. You would have been allocated an IPv6 address after step two, but subsequently allocated another IPv6 after step three. I am not sure however if this is really how the IPv4v6 APN is intended to work. You will lose IPv6 connectivity after restarting or disconnecting from the network and have to repeat the steps above to restore it. So to me, it's probably not something that's really intended but it kind of works.
+
+This possible quirk does however allow you have IPv4 connectivity without having to use NAT64, you can directly ping and traceroute with native IPv4 literals albeit with CGNAT alongside IPv6. So yeah... I tested the EE IPv4v6 APN with another LTE modem that's not provided by EE themselves and found while the IPv4v6 bearer did automatically configure an IPv6 address without any fuss it does not allow IPv4 literals to work simultaneously which to be fair is somewhat expected when it is using 464XLAT and NAT64. The main issue was any IPv4 only website needed to be resolved by the EE DNS64 resolvers to provide a "fake IPv6 address", otherwise the traffic could not be routed, IPv4 literals were broken. There have been other reports of IPv4v6 not working as expected with the dual stack APN properly on modems that aren't from EE themselves. I dropped over £100 on a Netgear LB2120 to find this out. I now need to figure out what I can do with it to pretend I didn't just waste 3 figures on hardware for an experiment.
+
+#### More EE IPv4v6 fun
+
+Connecting to the 4GEE Home Router over WiFi, removing any bespoke VLAN or WAN failover configuration I use, so it's just the EE router/modem device in the path. We can see DNS64 is indeed in play. I normally do not use my 4GEE Home Router this way and instead tap into this somewhat weird IPv4v6 bearer behaviour with mwan3 for failover.
+
+Firstly someone at EE should set a proper reverse DNS records for their DNS resolvers, just seems a bit lazy.
 
 ```
 Server:  UnKnown
@@ -26,7 +36,11 @@ Addresses:  64:ff9b::2d3c:4117
 
 Wait, ee.co.uk doesn't have AAAA records?! Lol, pretty bad when you can't have your own website available over IPv6 and it has to be translated to a NAT64 address BY YOUR OWN NETWORK.
 
-However, at least with the EE modem, I can ping the normal IPv4 addresses and do a traceroute still, if even it prefers the NAT64 address by default. WUT.
+However, at least with the EE modem, I can ping the normal ee.co.uk IPv4 addresses and do a traceroute still, if even it prefers the NAT64 address by default. So how are IPv4 literals working when this is meant to be 464XLAT? HACKS. The answer is, it can't be.
+
+* 192.168.3.1 - EE Router (I changed the LAN range to 192.168.3.0/24)
+* 192.168.225.1 - EE modem which is a Qualcomm MDM9640
+* Various hops within 10.0.0.0/8 - EE's NAT boxes I assume
 
 ```
 Tracing route to 45.60.72.23 over a maximum of 30 hops
@@ -45,6 +59,6 @@ Tracing route to 45.60.72.23 over a maximum of 30 hops
  12    26 ms    26 ms    27 ms  45.60.72.23
 ```
 
-So yeah... The IPv4v6 bearer seems to behave differently on their own modem devices while other modems just break with IPv4 literals and pings.
+So yeah... The IPv4v6 bearer seems to behave differently on their own modem devices while other modems just break with IPv4 literals. Which is to be expected with 464XLAT after all as it can't handle this, but somehow EE's modem can still route IPv4 natively, without NAT64. Very interesting.
 
-Conclusion. Use caution when using a third party modem with EE and the mobile network. Bridge mode is essentially pointless due to CGNAT anyway.
+Conclusion. Use caution when using a third party modem with EE and the mobile network. Bridge mode is essentially pointless due to CGNAT anyway, the IPv4v6 bearer may not do dual stack like you think! 
