@@ -20,7 +20,7 @@ This possible quirk does however allow you have IPv4 connectivity without having
 
 Connecting to the 4GEE Home Router over WiFi, removing any bespoke VLAN or WAN failover configuration I use, so it's just the EE router/modem device in the path. We can see DNS64 is indeed in play. I normally do not use my 4GEE Home Router this way and instead tap into this somewhat weird IPv4v6 bearer behaviour with mwan3 for failover.
 
-Firstly someone at EE should set a proper reverse DNS records for their DNS resolvers, just seems a bit lazy.
+Firstly someone at EE should set a proper reverse DNS record for their DNS resolvers, just seems a bit lazy.
 
 ```
 Server:  UnKnown
@@ -36,7 +36,7 @@ Addresses:  64:ff9b::2d3c:4117
 
 Wait, ee.co.uk doesn't have AAAA records?! Lol, pretty bad when you can't have your own website available over IPv6 and it has to be translated to a NAT64 address BY YOUR OWN NETWORK.
 
-However, at least with the EE modem, I can ping the normal ee.co.uk IPv4 addresses and do a traceroute still, if even it prefers the NAT64 address by default. So how are IPv4 literals working when this is meant to be 464XLAT? HACKS. The answer is, it can't be.
+However, at least with the EE modem, I can ping the normal ee.co.uk IPv4 addresses and do a traceroute still, even if it prefers the NAT64 address by default. So how are IPv4 literals working when this is meant to be 464XLAT? HACKS. The answer is, it isn't using it here.
 
 * 192.168.3.1 - EE Router (I changed the LAN range to 192.168.3.0/24)
 * 192.168.225.1 - EE modem which is a Qualcomm MDM9640
@@ -59,6 +59,6 @@ Tracing route to 45.60.72.23 over a maximum of 30 hops
  12    26 ms    26 ms    27 ms  45.60.72.23
 ```
 
-So yeah... The IPv4v6 bearer seems to behave differently on their own modem devices while other modems just break with IPv4 literals. Which is to be expected with 464XLAT after all as it can't handle this, but somehow EE's modem can still route IPv4 natively, without NAT64. Very interesting.
+So yeah... The IPv4v6 bearer seems to behave differently on their own modem devices while other modems just break with IPv4 literals, which is to be expected with 464XLAT after all as it specifically can't handle this, but somehow EE's modem can still route IPv4 natively, without NAT64. Very interesting.
 
-Conclusion. Use caution when using a third party modem with EE and the mobile network. Bridge mode is essentially pointless due to CGNAT anyway, the IPv4v6 bearer may not do dual stack like you think! 
+Conclusion. Use caution when using a third party modem with EE and the mobile network. Bridge mode is essentially pointless due to CGNAT on IPv4 anyway. Likewise all IPv6 is filtered inbound. The IPv4v6 bearer may not do dual stack like you think! Even on EE's own router/modem it's really weird.
