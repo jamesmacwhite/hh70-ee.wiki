@@ -1,5 +1,5 @@
 
-### IPv4 DNS servers
+### IPv4 DNS64 servers
 
 These were found configured on the modem in `/var/run/resolv.conf`
 
@@ -10,7 +10,7 @@ These were found configured on the modem in `/var/run/resolv.conf`
 
 In addition, `109.249.185.230` and `109.249.185.231` also appear to be working DNS resolvers.
 
-### IPv6 DNS resolvers
+### IPv6 DNS64 resolvers
 
 Through IPv6 autoconfiguration, the following IPv6 DNS servers are provided to clients.
 
