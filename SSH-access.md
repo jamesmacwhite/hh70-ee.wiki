@@ -4,7 +4,7 @@ However [leveraging short comings in the backup and restore feature](https://med
 
 To regain SSH access you can abuse the restore functionality to overwrite the existing dropbear config with your own version in a backup.tar.gz tar archive that has the enable config value set to `1`, to enable the dropbear daemon.
 
-### WPS hotplug event
+### WPS button hotplug event
 
 Alcatel or EE have also wrote a hotplug button event trigger to enable the dropbear service. It is present at `/etc/hotplug.d/button/buttons`. This is achieved by holding the WPS button for 15 or more seconds and then releasing it. The hotplug event code that is present checks for the WPS button press event and the duration it has been held down for. If all the conditions are met, the dropbear config is modified and the daemon started without rebooting.
 
