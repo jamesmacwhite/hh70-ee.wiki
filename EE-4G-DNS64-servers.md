@@ -1,5 +1,5 @@
 
-### IPv4 DNS64 servers
+### IPv4 DNS64 resolvers
 
 These were found configured on the modem in `/var/run/resolv.conf`
 
