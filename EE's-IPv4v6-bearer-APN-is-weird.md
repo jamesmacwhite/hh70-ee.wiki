@@ -3,7 +3,7 @@ True story. EE has a IPv4v6 bearer APN which should in theory provide dual stack
 **Quick summary of the available bearer options on EE:**
 
 * IPv4 - Heard you like NAT, so EE added more NAT to your NAT (CGNAT basically)
-* IPv4v6 - Apparently dual stack, but not all the time. Read more below
+* IPv4v6 - Apparently dual stack, but might not work in the way you think.
 * IPv6 - Go bold with IPv6 only. Good luck.
 
 EE deploys 464XLAT and NAT64 with DNS64 resolvers in their network. EE's own 4GEE Home Router defaults to IPv4v6 APN configuration out of the box but it doesn't actually ever allocate any IPv6 address automatically, which is strange considering how EE has been quite pro IPv6 on the mobile network. You can force having an IPv6 under this configuration by doing the following process:
