@@ -36,7 +36,7 @@ Addresses:  64:ff9b::2d3c:4117
 
 Wait, ee.co.uk doesn't have actual AAAA records?! Lol, pretty bad when you can't have your own website available over IPv6 and it has to be translated to a NAT64 address BY YOUR OWN NETWORK. Inception.
 
-However, at least with the EE modem, I can ping the normal ee.co.uk IPv4 addresses and do a traceroute still, even if it prefers the NAT64 address by default. Ironically the traceroute binary on the 4GEE Home Router is so old it only supports IPv4, it cannot handle IPv6 (sendto: Address family not supported by protocol error).
+However, at least with the EE modem, I can ping the normal ee.co.uk IPv4 addresses and do a traceroute still, even if it prefers the NAT64 address by default. Ironically the traceroute binary on the 4GEE Home Router is so old it only supports IPv4, it cannot handle IPv6 (sendto: Address family not supported by protocol error). You can however do traceroute over IPv6 with the modem side, as the binary is newer.
 
 So how are IPv4 literals working when this is meant to be 464XLAT? The answer is, it isn't using it?
 
