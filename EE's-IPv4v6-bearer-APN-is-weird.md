@@ -18,7 +18,7 @@ This possible quirk does however allow you have IPv4 connectivity without having
 
 #### More EE IPv4v6 fun
 
-Connecting to the 4GEE Home Router over WiFi, removing any bespoke VLAN or WAN failover configuration I use, so it's just the EE router/modem device in the path. We can see DNS64 is indeed in play. I normally do not use my 4GEE Home Router this way and instead tap into this somewhat weird IPv4v6 bearer behaviour with mwan3 for failover.
+Connecting to the 4GEE Home Router over WiFi, removing any bespoke VLAN or WAN failover configuration I use, so it's just the EE router/modem device in the path. We can see DNS64 is indeed in play. I normally do not use my 4GEE Home Router this way and instead tap into this somewhat weird IPv4v6 bearer behaviour with OpenWrt and mwan3 for failover.
 
 Firstly someone at EE should set a proper reverse DNS record for their DNS resolvers, just seems a bit lazy.
 
@@ -42,10 +42,10 @@ Here's a traceroute using a literal IPv4 that somehow works:
 
 * 192.168.3.1 - EE Router (I've changed the LAN range to 192.168.3.0/24)
 * 192.168.225.1 - EE modem part which is a Qualcomm MDM9640
-* Various hops within 10.0.0.0/8 - EE's NAT gateways probabbly
-* 87.237.20.150 and 87.237.20.71 seem to be EE still, possibly their edge network.
-* 195.66.226.47 - LINX
-* 45.60.72.23 - Their cloud provider for ee.co.uk
+* Various hops within 10.0.0.0/8 - EE's NAT gateways most likely
+* 87.237.20.150 and 87.237.20.71 - Seem to be EE still, possibly their edge network.
+* 195.66.226.47 - LINX (London Internet Exchange)
+* 45.60.72.23 - The cloud host for ee.co.uk
 
 ```
 Tracing route to 45.60.72.23 over a maximum of 30 hops
